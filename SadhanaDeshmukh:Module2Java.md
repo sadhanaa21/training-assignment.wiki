@@ -359,21 +359,25 @@ There are some more operators -
 
 ### Logical operators
 Java uses logical operators AND (&&), OR (||) or NOT (!). These operators yield 1 or 0 depending upon the outcome of different expressions.
-
-
-<html>
-<body>
-<!--StartFragment-->
-
-Operator | Example | Meaning
--- | -- | --
-&& (Logical AND) | expression1 && expression2 | true only if both expression1 and expression2 are true
-\|\| (Logical OR) | expression1 \|\| expression2 | true if either expression1 or expression2 is true
-! (Logical NOT) | !expression | true if expression is false and vice versa
-
-<!--EndFragment-->
-</body>
-</html>
+```
+import java.io.*;
+class Demo {
+	public static void main(String[] args)
+	{
+		int a = 10, b = 20, c = 20, d = 0;
+		System.out.println(a);
+		System.out.println(b);
+		System.out.println(c);
+		if ((a < b) && (b == c)) 
+		{
+			d = a + b + c;
+			System.out.println("The sum is: " + d);
+		}
+		else
+			System.out.println("False conditions");
+	}
+}
+```
 
 ### Arithmetic operator
 Arithmetic Operators
@@ -512,7 +516,7 @@ class GFG {
 A label is a valid variable name that denotes the name of the loop to where the control of execution should jump. To label a loop, place the label before the loop with a colon at the end. Therefore, a loop with the label is called a labeled loop. In layman terms, we can say that label is nothing but to provide a name to a loop. It is a good habit to label a loop when using a nested loop. We can also use labels with continue and break statements.
 
 ```
-public class LabeledForLoop  
+public class Demo  
 {  
 public static void main(String args[])  
 {  
@@ -547,7 +551,7 @@ import java.io.FileOutputStream;
 public class Demo{    
 public static void main(String args[]){      
         // Using try-with-resources  
-try(FileOutputStream fileOutputStream =newFileOutputStream("/java7-new-features/src/abc.txt")){      
+try(FileOutputStream fileOutputStream =newFileOutputStream("abc.txt")){      
 String msg = "Welcome to javaTpoint!";      
 byte byteArray[] = msg.getBytes(); //converting string into byte array      
 fileOutputStream.write(byteArray);  
@@ -968,7 +972,7 @@ These methods are important for implementing java collection framework, if we wa
 
 ### Collections classes
 
-The Collection in Java is a framework heirachy -
+The Collection in Java is a framework hierarchy -
 
 ![image](https://user-images.githubusercontent.com/122849716/215964734-9b6263ca-2658-4750-945f-0fd6f8be7bd8.png)
 
