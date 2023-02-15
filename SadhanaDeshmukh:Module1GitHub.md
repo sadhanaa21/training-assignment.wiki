@@ -7,8 +7,11 @@ Open source is a term that originally referred to open source software (OSS). Op
 
 # git config
 The most basic use case for git config is to invoke it with a configuration name, which will display the set value at that name.
-eg. git config user.email
-    This will give email, if any associated with it.
+eg. 
+```
+git config user.email
+```
+This will give email, if any associated with it.
 
 The git config command can accept arguments to with different level to operate on. The following configuration levels are available:
 * --local
@@ -29,6 +32,7 @@ git config --global user.email "your_email@example.com"
 ### **git config editor - core.editor**
 
 We can set editor for us according to our choice.One of the most common use cases for git config is configuring which editor Git should use.
+```
 * Atom  
   $ git config --global core.editor "atom --wait"
 * emacs   
@@ -43,6 +47,7 @@ We can set editor for us according to our choice.One of the most common use case
   $ git config --global core.editor "code --wait"
 * Using Notepad++ as your editor  
   $ git config --global core.editor "'C:/Program Files (x86)/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"
+```
 
 ### Colors    
 eg. git config --global color.ui false
@@ -135,7 +140,7 @@ AND you can write names of that file there.
   
 * If the file you are adding is already checked in, you will first need to untrack the file by using the command:  
 ```
-**git rm --cached FILENAME**
+git rm --cached FILENAME
 ```
 
 # Diffing
