@@ -285,6 +285,10 @@ Passing the --merge argument to the git log command will produce a log with a li
 * git diff               
 diff helps find differences between states of a repository/files. This is useful in predicting and preventing merge conflicts.
 
+when conflict arises in a file then we will open it and it will tell us what line is creating conflict and we can select which one to pick.
+
+![image](https://user-images.githubusercontent.com/124679059/219005029-8dcd3f39-866f-45cc-b086-6d3e7b4c0bec.png)
+
 # Git stash
 Sometimes you want to switch the branches, but you are working on an incomplete part of your current project. You don't want to make a commit of half-done work. Git stashing allows you to do so. The git stash command enables you to switch branches without committing the current branch. Generally, the stash's meaning is "store something safely in a hidden place." The sense in Git is also the same for stash; Git temporarily saves your data safely without committing.
 
