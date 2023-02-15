@@ -195,6 +195,8 @@ You can switch from master to any other branch available on your repository with
 Syntax:           
 $ git checkout <branch name>    
 
+
+
 # Log command
 The records allow us to retrieve the data like commits, figuring out bugs, updates. But, all of this history will be useless if we cannot navigate it. At this point, we need the git log command.
 Git log is a utility tool to review and read a history of everything that happens to a repository. Multiple options can be used with a git log to make history more specific.
@@ -211,6 +213,9 @@ command - $ git log --oneline
 ### Git Log Stat   
 The log command displays the files that have been modified. It also shows the number of lines and a summary line of the total records that have been updated. Generally, we can say that the stat option is used to display the modified files, The number of lines that have been added or removed, A summary line of the total number of records changed, The lines that have been added or removed.                
 command - $ git log --stat  
+ 
+![i1](https://user-images.githubusercontent.com/124679059/218999403-f35b3052-5fd4-4292-a1e8-596cb58a5d77.PNG)
+
 
 ### Git log P or Patch                
 The git log patch command displays the files that have been modified. It also shows the location of the added, removed, and updated lines.             
@@ -220,6 +225,8 @@ command - $ git log --patch
 ### Git log graph            
 Git log command allows viewing your git log as a graph. To list the commits in the form of a graph, run the git log command with --graph option.          
 command - $ git log --graph
+
+![i2](https://user-images.githubusercontent.com/124679059/218999448-3109d949-8243-4e06-bb14-d751faabafad.PNG)
 
 We can filter the commits by various aspects           
 **By dates** : $ git log --after="yy-mm-dd"              
@@ -235,19 +242,28 @@ You can also think of git revert as a tool for undoing committed changes, while 
 git checkout is used to discard the changes in the working repository.             
 command : git checkout <filename>         
 
+![i3](https://user-images.githubusercontent.com/124679059/218999664-77faa4b3-99e9-4580-b590-143c0b483a82.PNG)
+
 ### git reset
 git reset is used when we want to unstage a file and bring our changes back to the working directory. git reset can also be used to remove commits from the local repository.           
 command : git reset HEAD <filename>                  
+
+![i4](https://user-images.githubusercontent.com/124679059/218999719-18e5caaf-268d-4104-8807-765c4f02c800.PNG)
 
 ### git revert 
 git revert is used to remove the commits from the remote repository. Since now our changes are in the working directory, let’s add those changes to the staging area and commit them.           
 command : git revert <commit id of the commit that needs to be removed>          
 **NOTE** : Using git revert we can undo any commit , not like git reset where we could just remove “n” recent commits.
 
+![i5](https://user-images.githubusercontent.com/124679059/218999795-7f6719fb-9521-432a-8e06-82c34293b167.PNG)
+
 # Cherry Pick
 
 Cherry picking is the act of picking a commit from a branch and applying it to another. git cherry-pick can be useful for undoing changes. For example, say a commit is accidently made to the wrong branch. You can switch to the correct branch and cherry-pick the commit to where it should belong.
 git cherry-pick is a useful tool but not always a best practice. Cherry picking can cause duplicate commits and many scenarios where cherry picking would work, traditional merges are preferred instead. With that said git cherry-pick is a handy tool for a few scenarios...
+
+![i6](https://user-images.githubusercontent.com/124679059/218999902-9d4bf137-5fd3-4b57-bdb3-585341d3f482.PNG)
+
 
 git cherry pick can also be passed some execution options.             
 -**edit**                  
@@ -282,6 +298,9 @@ Sometimes you want to switch the branches, but you are working on an incomplete 
 * Git stash drop
 * Git stash clear
 * Git stash branch                       
+
+![i8](https://user-images.githubusercontent.com/124679059/219000008-8987002a-7582-418a-8b07-a87f189b73b4.PNG)
+
 
 **Git stash** - To save untracked files temporarily, we can use the git stash command.                          
 **Git stash save** - It is used when we want to save it with some message to recognize later.                          
