@@ -118,6 +118,15 @@ When the changes are made to the file i.e. the file is modified but the change i
 * You can configure Git to ignore files you don't want to check in to GitHub. 
 * You can create a .gitignore file in your repository's root directory to tell Git which files and directories to ignore when you make a commit. 
 * To share the ignore rules with other users who clone the repository, commit the .**gitignore** file in to your repository.
+
+**The rules for the patterns you can put in the .gitignore file are as follows:**
+*Blank lines or lines starting with # are ignored.**
+*Standard glob patterns work, and will be applied recursively throughout the entire working tree.**
+*You can start patterns with a forward slash (/) to avoid recursivity.**
+*You can end patterns with a forward slash (/) to specify a directory.**
+*You can negate a pattern by starting it with an exclamation point (!).**
+
+
 Command to create a .gitignore file
 ``` 
 touch .gitignore
@@ -128,11 +137,19 @@ AND you can write names of that file there.
 ```
 **git rm --cached FILENAME**
 ```
+
 # Diffing
-Diffing is a function that takes two input data sets and outputs the changes between them. git diff is a multi-use Git command that when executed runs a diff function on Git data sources. These data sources can be commits, branches, files and more. It helps us to find out the difference between staging and commit area. If we have updated a file and we are using command as **git diff** then it will give us the exact record what is changed and you can see something like this- 
+* Diffing is a function that takes two input data sets and outputs the changes between them. 
+* git diff is a multi-use Git command that when executed runs a diff function on Git data sources.
+* These data sources can be commits, branches, files and more. 
+* It helps us to find out the difference between staging and commit area. 
+
+If we have updated a file and we are using command as **git diff** then it will give us the exact record what is changed and you can see something like this- 
 --- a/diff_test.txt
 +++ b/diff_test.txt
 Here changes from a/diff_test.txt are marked with a --- and the changes from b/diff_test.txt are marked with the +++ symbol. Because b/diff_test.txt are added or updated with some content
+
+![i4](https://user-images.githubusercontent.com/124679059/218961795-885d8b17-b824-421f-aea7-4a6b082aca08.PNG)
 
 # Branch
 A branch represents an independent line of development. Branches serve as an abstraction for the edit/stage/commit process. You can think of them as a way to request a brand new working directory, staging area, and project history. New commits are recorded in the history for the current branch, which results in a fork in the history of the project.
