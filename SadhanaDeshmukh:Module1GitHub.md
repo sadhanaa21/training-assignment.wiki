@@ -1,3 +1,10 @@
+# GIT
+Git is a free and open source distributed version control system designed to handle everything from small to very large projects with speed and efficiency.
+
+Version control software keeps track of every modification to the code in a special kind of database. If a mistake is made, developers can turn back and compare earlier versions of the code to help fix the mistake.
+
+Open source is a term that originally referred to open source software (OSS). Open source software is code that is designed to be publicly accessible. Anyone can see, modify, and distribute the code as they see it right.
+
 # git config
 The most basic use case for git config is to invoke it with a configuration name, which will display the set value at that name.
 eg. git config user.email
@@ -15,8 +22,10 @@ The git config command can accept arguments to with different level to operate o
 
 **--system** : System-level configuration is applied across an entire machine. This covers all users on an operating system and all repos. The system level configuration file lives in a gitconfig file off the system root path. On windows this file can be found at C:\Documents and Settings\All Users\Application Data\Git\config.
 
-eg. To set email for current OS : git config --global user.email "your_email@example.com"
-
+eg. To set email for current OS : 
+```
+git config --global user.email "your_email@example.com"
+```
 ### **git config editor - core.editor**
 
 We can set editor for us according to our choice.One of the most common use cases for git config is configuring which editor Git should use.
@@ -44,7 +53,14 @@ Aliases are custom shortcuts that helps us to execute a command frequently. Git 
 
 
 # Repository  
-Repositories in contain a collection of files of various different versions of a Project. These files are imported from the repository into the local server of the user for further updating and modifications in the content of the file. A VCS or the [Version Control System] is used to create these versions and store them in a specific place termed a repository. The process of copying the content from an existing Git Repository with the help of various Git Tools is termed cloning. Once the cloning process is done, the user gets the complete repository on his local machine. Git by default assumes the work to be done on the repository is as a user, once the cloning is done. Users can also create a new repository or delete an existing repository.   
+* Repositories in contain a collection of files of various different versions of a Project. 
+* These files are imported from the repository into the local server of the user for further updating and modifications in the content of the file. 
+* A VCS or the (Version Control System)is used to create these versions and store them in a specific place termed a repository. 
+* The process of copying the content from an existing Git Repository with the help of various Git Tools is termed cloning. 
+* Once the cloning process is done, the user gets the complete repository on his local machine. 
+* Git by default assumes the work to be done on the repository is as a user, once the cloning is done. 
+* Users can also create a new repository or delete an existing repository.   
+
 Repositories can be divided into two types based on the usage on a server. These are:
 * Bare Repositories
 * Non-Bare Repositories
@@ -53,10 +69,35 @@ Repositories can be divided into two types based on the usage on a server. These
 
 **Non-bare Repositories**: Non-bare repositories are user-friendly and hence allow the user to create new modifications of files and also create new versions for the repositories. The cloning process by default creates a non-bare repository if any parameter is not specified during the clone operation.
 
-# **Commit**
-Adding commits keep track of our progress and changes as we work. Git considers each commit change point or "save point". It is a point in the project you can go back to if you find a bug, or want to make a change. When we commit, we should always include a message. By adding clear messages to each commit, it is easy for yourself (and others) to see what has changed and when.    
-eg. git commit -m "First release of Hello World!"
+We make a directory, a repository by writing 
+```
+git init
+```
+![i1](https://user-images.githubusercontent.com/124679059/218956618-71ad01ac-1768-4b4e-bd2a-4918cec2585f.PNG)
 
+# **Commit**
+* Adding commits keep track of our progress and changes as we work. 
+* Git considers each commit change point or "save point". 
+* It is a point in the project you can go back to if you find a bug, or want to make a change. 
+* When we commit, we should always include a clear message. 
+
+To commit something first we need to add it to the staging area.
+AND to add it to staging area we write 
+```
+git add FILENAME
+```
+then we commit
+eg. 
+```
+git commit -m "First release of Hello World!"
+```
+If we write
+```
+git commit
+```
+then it will open our default or set editor and tell us to write a commit message. If we don't then it aborts the commit.
+
+![i2](https://user-images.githubusercontent.com/124679059/218957052-a7025506-dabd-4091-b181-f78d1d90b419.PNG)
 
 # Stages of a file 
 
@@ -71,11 +112,22 @@ In this stage, the file is ready to be committed and is placed in the staging ar
 ### Modified/Dirty:     
 When the changes are made to the file i.e. the file is modified but the change is not yet staged.    
 
-# gitignore
-You can configure Git to ignore files you don't want to check in to GitHub. You can create a .gitignore file in your repository's root directory to tell Git which files and directories to ignore when you make a commit. To share the ignore rules with other users who clone the repository, commit the .**gitignore** file in to your repository.
-If the file you are adding is already checked in, you will first need to untrack the file by using the command:  
-**git rm --cached FILENAME**
+![i3](https://user-images.githubusercontent.com/124679059/218957573-52290f98-3d8f-486e-b897-db8ae7479e46.png)
 
+# gitignore
+* You can configure Git to ignore files you don't want to check in to GitHub. 
+* You can create a .gitignore file in your repository's root directory to tell Git which files and directories to ignore when you make a commit. 
+* To share the ignore rules with other users who clone the repository, commit the .**gitignore** file in to your repository.
+Command to create a .gitignore file
+``` 
+touch .gitignore
+```
+AND you can write names of that file there.
+  
+* If the file you are adding is already checked in, you will first need to untrack the file by using the command:  
+```
+**git rm --cached FILENAME**
+```
 # Diffing
 Diffing is a function that takes two input data sets and outputs the changes between them. git diff is a multi-use Git command that when executed runs a diff function on Git data sources. These data sources can be commits, branches, files and more. It helps us to find out the difference between staging and commit area. If we have updated a file and we are using command as **git diff** then it will give us the exact record what is changed and you can see something like this- 
 --- a/diff_test.txt
