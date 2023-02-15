@@ -195,6 +195,7 @@ You can switch from master to any other branch available on your repository with
 Syntax:           
 $ git checkout <branch name>    
 
+![i7](https://user-images.githubusercontent.com/124679059/219005954-fa8cbfee-afca-478a-9a7f-ba5bdd0f0cf5.PNG)
 
 
 # Log command
@@ -203,12 +204,15 @@ Git log is a utility tool to review and read a history of everything that happen
 Generally, the git log is a record of commits. A git log contains the following data:                         
 command - $ git log
 
+![i8](https://user-images.githubusercontent.com/124679059/219006114-0165c7b8-0f21-4d77-820e-c1e6f0a06dc0.PNG)
+
 We can perform some action like scrolling, jumping, move, and quit on the command line. To scroll on the command line press k for moving up, j for moving down, the spacebar for scrolling down by a full page to scroll up by a page and q to quit from the command line. 
 
 ### Git Log Oneline
 The oneline option is used to display the output as one commit per line. It also shows the output in brief like the first seven characters of the commit SHA and the commit message. The --oneline condenses each commit to a single line. By default, it displays only the commit ID and the first line of the commit message.                          
 command - $ git log --oneline       
 
+![i10](https://user-images.githubusercontent.com/124679059/219006534-2fa0a1ca-b72a-4716-9126-dd087da84de1.PNG)
 
 ### Git Log Stat   
 The log command displays the files that have been modified. It also shows the number of lines and a summary line of the total records that have been updated. Generally, we can say that the stat option is used to display the modified files, The number of lines that have been added or removed, A summary line of the total number of records changed, The lines that have been added or removed.                
@@ -221,6 +225,8 @@ command - $ git log --stat
 The git log patch command displays the files that have been modified. It also shows the location of the added, removed, and updated lines.             
 command - $ git log --patch
           $ git log -p
+
+![i11](https://user-images.githubusercontent.com/124679059/219009798-ea56ab74-3959-43fe-85ec-8e0f66d862cd.PNG)
 
 ### Git log graph            
 Git log command allows viewing your git log as a graph. To list the commits in the form of a graph, run the git log command with --graph option.          
