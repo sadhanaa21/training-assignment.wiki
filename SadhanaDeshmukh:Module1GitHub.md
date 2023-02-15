@@ -163,33 +163,39 @@ The repository history remains unchanged. All you get is a new pointer to the cu
 ![image](https://user-images.githubusercontent.com/122849716/212863513-227e3464-47b2-47f9-8a86-29b5c1db9768.png)         
 Note that this only creates the new branch. To start adding commits to it, you need to select it with git checkout, and then use the standard git add and git commit commands. 
 The Operations that can be performed on a branch:
+
 **Create Branch**
-You can create a new branch with the help of the git branch command. This command will be used as:     
+You can create a new branch with the help of the git branch command. This command will be used as:    
+``` 
 $ git branch  <branch name> 
- 
+```
 ### List Branch      
 You can List all of the available branches in your repository by using the following command.
 Either we can use git branch - list or git branch command to list the available branches in the repository.                 
 Syntax:    
+```
 $ git branch --list     
 $ git branch  
-
+```
         
 ### Delete Branch            
 You can delete the specified branch. It is a safe operation. In this command, Git prevents you from deleting the branch if it has unmerged changes. Below is the command to do this.              
-Syntax:    
+Syntax:   
+``` 
 $ git branch -d<branch name>  
-
+```
 ### Delete a Remote Branch                    
 You can delete a remote branch from Git desktop application. Below command is used to delete a remote branch:               
-Syntax:             
+Syntax:    
+```         
 $ git push origin -delete <branch name>  
-
+```
 ### Switch Branch            
 Git allows you to switch between the branches without making a commit. You can switch between two branches with the git checkout command. To switch between the branches, below command is used:             
-Syntax:           
+Syntax:      
+```     
 $ git checkout<branch name>   
-
+```
 ### Switch from master Branch       
 You can switch from master to any other branch available on your repository without making any commit.           
 Syntax:           
@@ -202,30 +208,34 @@ $ git checkout <branch name>
 The records allow us to retrieve the data like commits, figuring out bugs, updates. But, all of this history will be useless if we cannot navigate it. At this point, we need the git log command.
 Git log is a utility tool to review and read a history of everything that happens to a repository. Multiple options can be used with a git log to make history more specific.
 Generally, the git log is a record of commits. A git log contains the following data:                         
-command - $ git log
-
+```
+$ git log
+```
 ![i8](https://user-images.githubusercontent.com/124679059/219006114-0165c7b8-0f21-4d77-820e-c1e6f0a06dc0.PNG)
 
 We can perform some action like scrolling, jumping, move, and quit on the command line. To scroll on the command line press k for moving up, j for moving down, the spacebar for scrolling down by a full page to scroll up by a page and q to quit from the command line. 
 
 ### Git Log Oneline
 The oneline option is used to display the output as one commit per line. It also shows the output in brief like the first seven characters of the commit SHA and the commit message. The --oneline condenses each commit to a single line. By default, it displays only the commit ID and the first line of the commit message.                          
-command - $ git log --oneline       
-
+```
+$ git log --oneline       
+```
 ![i10](https://user-images.githubusercontent.com/124679059/219006534-2fa0a1ca-b72a-4716-9126-dd087da84de1.PNG)
 
 ### Git Log Stat   
 The log command displays the files that have been modified. It also shows the number of lines and a summary line of the total records that have been updated. Generally, we can say that the stat option is used to display the modified files, The number of lines that have been added or removed, A summary line of the total number of records changed, The lines that have been added or removed.                
-command - $ git log --stat  
- 
+```
+$ git log --stat  
+```
 ![i1](https://user-images.githubusercontent.com/124679059/218999403-f35b3052-5fd4-4292-a1e8-596cb58a5d77.PNG)
 
 
 ### Git log P or Patch                
 The git log patch command displays the files that have been modified. It also shows the location of the added, removed, and updated lines.             
-command - $ git log --patch
-          $ git log -p
-
+```
+$ git log --patch
+$ git log -p
+```
 ![i11](https://user-images.githubusercontent.com/124679059/219009798-ea56ab74-3959-43fe-85ec-8e0f66d862cd.PNG)
 
 ### Git log graph            
@@ -234,31 +244,38 @@ command - $ git log --graph
 
 ![i2](https://user-images.githubusercontent.com/124679059/218999448-3109d949-8243-4e06-bb14-d751faabafad.PNG)
 
-We can filter the commits by various aspects           
+We can filter the commits by various aspects  
+```         
 **By dates** : $ git log --after="yy-mm-dd"              
 **By duration** : git log --after="21 days ago"             
 **In between specific time** : $ git log --after="2019-11-01" --before="2019-11-08 "               
 **By author name** : $ git log --author="Author name"               
-**By commit msg** : $ git log --grep=" Commit message."      
+**By commit msg** : $ git log --grep=" Commit message."    
+```  
 
 # Reset and Revert            
 You can also think of git revert as a tool for undoing committed changes, while git reset HEAD is for undoing uncommitted changes. 
  
 ### git checkout 
 git checkout is used to discard the changes in the working repository.             
-command : git checkout <filename>         
+```
+git checkout <filename>         
+```
 
 ![i3](https://user-images.githubusercontent.com/124679059/218999664-77faa4b3-99e9-4580-b590-143c0b483a82.PNG)
 
 ### git reset
 git reset is used when we want to unstage a file and bring our changes back to the working directory. git reset can also be used to remove commits from the local repository.           
-command : git reset HEAD <filename>                  
-
+```
+git reset HEAD <filename>                  
+```
 ![i4](https://user-images.githubusercontent.com/124679059/218999719-18e5caaf-268d-4104-8807-765c4f02c800.PNG)
 
 ### git revert 
 git revert is used to remove the commits from the remote repository. Since now our changes are in the working directory, let’s add those changes to the staging area and commit them.           
-command : git revert <commit id of the commit that needs to be removed>          
+```
+git revert <commit id of the commit that needs to be removed>          
+```
 **NOTE** : Using git revert we can undo any commit , not like git reset where we could just remove “n” recent commits.
 
 ![i5](https://user-images.githubusercontent.com/124679059/218999795-7f6719fb-9521-432a-8e06-82c34293b167.PNG)
@@ -323,35 +340,60 @@ Sometimes you want to switch the branches, but you are working on an incomplete 
 **Git stash branch** - If you stashed some work on a particular branch and continue working on that branch. Then, it may create a conflict during merging. So, it is good to stash work on a separate branch.     
 
 # Remote      
-A remote URL is Git's fancy way of saying "the place where your code is stored." That URL could be your repository on GitHub, or another user's fork, or even on a completely different server.                          
-The git remote command lets you create, view, and delete connections to other repositories. Remote connections are more like bookmarks rather than direct links into other repositories. Instead of providing real-time access to another repository, they serve as convenient names that can be used to reference a not-so-convenient URL.                                
-The git remote command is essentially an interface for managing a list of remote entries that are stored in the repository's ./.git/config file            
-### Adding remote               
-**$ git remote add origin <url>**                
+* A remote URL is Git's fancy way of saying "the place where your code is stored."
+* That URL could be your repository on GitHub, or another user's fork, or even on a completely different server.                          
+* The git remote command lets you create, view, and delete connections to other repositories. 
+* Remote connections are more like bookmarks rather than direct links into other repositories. 
+* Instead of providing real-time access to another repository, they serve as convenient names that can be used to reference a not-so-convenient URL.                                
+* The git remote command is essentially an interface for managing a list of remote entries that are stored in the repository's ./.git/config file            
+
+### Adding remote      
+```         
+$ git remote add origin <url>
+```              
 here origin is name for url  
+
 ### To check remote
-**$ git remote**
+```
+$ git remote
+```
+![i1](https://user-images.githubusercontent.com/124679059/219012243-f7101a67-9c58-4218-81e1-d68241e06f4d.PNG)
+
 
 # Pull & Push
 
 ### Pull
-The git pull command is used to fetch and download content from a remote repository and immediately update the local repository to match that content. Merging remote upstream changes into your local repository is a common task in Git-based collaboration work flows. The git pull command is actually a combination of two other commands, git fetch followed by git merge.                       
+The git pull command is used to fetch and download content from a remote repository and immediately update the local repository to match that content. Merging remote upstream changes into your local repository is a common task in Git-based collaboration work flows. 
+The git pull command is actually a combination of two other commands, git fetch followed by git merge.    
+                   
 The syntax of the git pull command is given below:
+```
 $ git pull <option> [<repository URL><refspec>...]  
+```
 Options can be -q (quiet), -v (verbose), -e(edit) and more.
-fetch + merge = pull
-**git force pull** is used for overwriting the files.                                   
+
+**fetch + merge = pull**
+
+**git force pull** is used for overwriting the files.  
+```                                 
 $ git fetch -all                     
 $ git reset -hard <remote>/<branch_name>                        
 $ git reset-hard master       
-                         
+```                      
+![i2](https://user-images.githubusercontent.com/124679059/219012950-1e47b366-e6fd-416a-887b-f11d30418558.png)
 
 ### Push
-The git push command is used to upload local repository content to a remote repository. Pushing is how you transfer commits from your local repository to a remote repo. Moreover, we can say the push updates the remote refs with local refs. Every time you push into the repository, it is updated with some interesting changes that you made.                                  
+The git push command is used to upload local repository content to a remote repository. Pushing is how you transfer commits from your local repository to a remote repo. Moreover, we can say the push updates the remote refs with local refs. Every time you push into the repository, it is updated with some interesting changes that you made.        
+```                          
 $ git push 
+```
+![i4](https://user-images.githubusercontent.com/124679059/219014448-c3336e83-a092-4fff-a49f-609bc86e75cc.PNG)
 
 Git push origin master is a special command-line utility that specifies the remote branch and directory. When you have multiple branches and directory, then this command assists you in determining your main branch and repository. git push can be considered and 'upload' command whereas, git fetch and git pull can be thought of as 'download' commands.            
+```
 $ git push origin master  
+```
+![i3](https://user-images.githubusercontent.com/124679059/219014590-1c5dfcef-5e6e-4050-813f-4e47d55de646.PNG)
 
 # GitHub & GitLab
 ### GitHub:   
@@ -360,31 +402,55 @@ GitHub is not open source.
 It allows users to have unlimited free repository.                 
 
 ### GitLab: 
-GitLab is a repository hosting manager tool that is developed by GitLab Inc and is used for the software development process. It provides a variety of management by which we can streamline our collaborative workflow for completing the software development lifecycle. It also allows us to import the repository from Google Code, Bitbucket, etc. 
-It allows users to make public repository.
-GitLab provides the feature of navigation into the repository.
+* GitLab is a repository hosting manager tool that is developed by GitLab Inc and is used for the software development process. 
+* It provides a variety of management by which we can streamline our collaborative workflow for completing the software development lifecycle. 
+* It also allows us to import the repository from Google Code, Bitbucket, etc. 
+* It allows users to make public repository.
+* GitLab provides the feature of navigation into the repository.
 
-The major difference between GitHub and GitLab is the platform each philosophy presents. GitHub has higher availability and is more focused on infrastructure performance, while GitLab is more focused on offering a features-based system with a centralized, integrated platform for web developers.
+The major difference between GitHub and GitLab is the platform each philosophy presents. 
+GitHub has higher availability and is more focused on infrastructure performance, while GitLab is more focused on offering a features-based system with a centralized, integrated platform for web developers.
+
+![i5](https://user-images.githubusercontent.com/124679059/219015564-3334753d-2b87-43af-a542-26163ba2a359.jpg)
+
 
 # Merge Request
 A merge request (also known as pull request) is the request to review newly written code by several colleagues before the code becomes a definitive part of the software. These reviews make sure the code is checked whether it is correct, has been written clearly and meets the agreed standards.            
+
 ### creating merge request by running git command - 
-**create branch** - $ git checkout -b my-new-branch
-**Create, edit, or delete files. The stage and commit them: ** 
+
+**create branch** - 
+```
+$ git checkout -b my-new-branch
+```
+**Create, edit, or delete files. The stage and commit them: **
+``` 
 $ git add .
 $ git commit -m "My commit message"                  
-**push branch** - git push origin my-new-branch
-
+```
+**push branch** - 
+```
+$ git push origin my-new-branch
+```
+whenever we push some files on remote repository in different branches, no issue arises, but when we want to merge these branches to the master or main in local repository, we can do it, but when we push it to the remote repo it will create hurdle. It will not allow us to do so. It will say go to remote create a merge request compare the branches first and then push the content.
+ 
 # Pull request 
-The git pull command is used to retrieve and download content from a remote repository and update the local repository as soon as it has been downloaded. In Git-based collaboration workflows, it is common to merge remote upstream changes into your local repository.
-The Git pull command is used to fetch and merge code changes from the remote repository to the local repository. Git pull is a combination of two commands, Git fetch followed by Git merge. Pull request is created when you committed a change in the GitHub project, and you want it to be reviewed by other members. You can commit the changes into a new branch or an existing branch.
-To create a pull request -                                
-![image](https://user-images.githubusercontent.com/122849716/213170336-651b6b1e-824b-4da6-833f-f27cef09433a.png)
+* The git pull command is used to retrieve and download content from a remote repository and update the local repository as soon as it has been downloaded. In Git-based collaboration workflows, it is common to merge remote upstream changes into your local repository.
+* The Git pull command is used to fetch and merge code changes from the remote repository to the local repository. 
+* Git pull is a combination of two commands, Git fetch followed by Git merge.
+* Pull request is created when you committed a change in the GitHub project, and you want it to be reviewed by other members. 
+* You can commit the changes into a new branch or an existing branch.
+
+To create a pull request -     
+                           
+![i6](https://user-images.githubusercontent.com/124679059/219024376-c076827a-8778-4057-bfc2-e28bada872ee.png)
+
 
 # Forking
-A fork is a copy of a repository that you manage. Forks let you make changes to a project without affecting the original repository. You can fetch updates from or submit changes to the original repository with pull requests.                                                 
+A fork is a copy of a repository that you manage. Forks let you make changes to a project without affecting the original repository. You can fetch updates from or submit changes to the original repository with pull requests.       
+                                          
+The main advantage of the Forking Workflow is that contributions can be integrated without the need for everybody to push to a single central repository. Developers push to their own server-side repositories, and only the project maintainer can push to the official repository. This allows the maintainer to accept commits from any developer without giving them write access to the official codebase.
 
-![image](https://user-images.githubusercontent.com/122849716/213171340-36f63e57-7843-4e4b-a660-b447495a3dc8.png)
-
+![i7](https://user-images.githubusercontent.com/124679059/219024804-6beffbee-1b57-4241-8225-8261579fe35b.png)
 
 Deleting a fork will not delete the original upstream repository. You can make any changes you want to your fork—add collaborators, rename files, generate GitHub Pages—with no effect on the original. You cannot restore a deleted forked repository.
