@@ -20,14 +20,14 @@ Functional programming (FP) is an approach to software development that uses pur
 1. This really helps to maintain state throughout the runtime of a program. 
 1. Once we create a variable and set its value, we can have full confidence knowing that the value of that variable will never change.  
 
-**Advantages:**  
+### **Advantages:**  
 
 * Pure functions are easier to understand because they don’t change any states and depend only on the input given to them. 
 * The ability of functional programming languages to treat functions as values and pass them to functions as parameters make the code more readable and easily understandable.
 * Testing and debugging is easier. Since pure functions take only arguments and produce output. They use immutable values, so it becomes easier to check some problems in programs written uses pure functions.
 * It is used to implement concurrency/parallelism because pure functions don’t change variables or any other data outside of it.
 
-**Disadvantages:**  
+### **Disadvantages:**  
 
 * Sometimes writing pure functions can reduce the readability of code.
 * Writing programs in recursive style instead of using loops can be bit intimidating.
@@ -56,16 +56,19 @@ const addBonus = (grossSalary) => grossSalary + 500
 
 const netSalary = addBonus(deductTaxes(2000))
 ```
+![image](https://user-images.githubusercontent.com/124679059/220863985-77b3027a-ceca-434a-85bd-5f142b7c05fb.png)
 
 ### Deterministic Functions 
 A function is deterministic if, given the same input, it returns the same output. For example:
 ```
 const joinWithComma = (names) => names.join(', ')
 
-console.log(joinWithComma(["Shrek", "Donkey"])) // Prints Shrek, Donkey
-console.log(joinWithComma(["Shrek", "Donkey"])) // Prints Shrek,
+console.log(joinWithComma(["Shrek", "Donkey"])) 
+console.log(joinWithComma(["Shrek", "Donkey"])) 
 ```
 A common non-deterministic function is Math.random which will give a new value each time.
+
+![p2](https://user-images.githubusercontent.com/124679059/220864279-77f85fb3-ec64-48bc-9f29-4f6edb6cbae3.PNG)
 
 ### **Pure functions:**
 A pure function is a function that is deterministic and has no side effects.
@@ -80,6 +83,7 @@ The pure function’s only result is the value it returns. e.g.
     }
     console.log(calculateGST(15))
 ```
+![p3](https://user-images.githubusercontent.com/124679059/220864482-8004e0fb-5fba-4ec0-bc38-c8eaa082989e.PNG)
 
 ### **Recursion**: 
 1. There are no “for” or “while” loop in functional languages. 
@@ -117,6 +121,7 @@ const num = [10, 20, 30];
 const num10 = num.map(i => i * 2);
 console.log(num10);
 ```
+![p4](https://user-images.githubusercontent.com/124679059/220865307-686ca026-9053-4780-bee1-23485ca913ef.PNG)
 
 **Program to check which students are present** 
 without filter
@@ -149,6 +154,8 @@ var students = [
 var presentStudent =students.filter(student => student.status == true);
 console.log(presentStudent);
 ```
+![p5](https://user-images.githubusercontent.com/124679059/220865698-a7aea0ad-bc75-442b-88b8-a385252c9c2c.PNG)
+
 **Reduce-**    
 This method executes a callback function on every element in the array, which results in a single value. The method accepts two arguments:
 * Callback function
@@ -170,6 +177,7 @@ const numbers = [10, 29, 11, 43, 37];
 const addition = numbers.reduce((sum, value) => sum + value, 10);
 console.log(addition); 
 ```
+![p6](https://user-images.githubusercontent.com/124679059/220866073-502dc481-21cb-4715-8841-fabc5d5e33dc.PNG)
 
 ### **Arity**
 Arity is the number of arguments that a function takes.
@@ -187,6 +195,8 @@ var sum = function(first, second)
 display(100)
 sum(10,30)
 ```
+![p7](https://user-images.githubusercontent.com/124679059/220866625-19ed5672-0402-4f63-9983-86c623b08f7d.PNG)
+
 ### **Curried Functions-**
 Currying is the transformation of a function with multiple arguments into a sequence of single-argument functions. That means converting a function like this f(a, b, c, ...) into a function like this f(a)(b)(c)...   
 Normally we write -
@@ -209,6 +219,7 @@ function isGreaterThan(a) {
 }
 console.log(isGreaterThan(3)(5))
 ```
+![p8](https://user-images.githubusercontent.com/124679059/220866995-7305a805-3484-4150-94eb-9012759c837e.PNG)
 
 ### **Functors-**
 A functor is simply something that can be mapped over. In OOP-speak, we’d call it a ‘Mappable’ instead. An array can be mapped over — you can map a function over an array as -
@@ -216,4 +227,5 @@ A functor is simply something that can be mapped over. In OOP-speak, we’d call
 ```
 console.log([ 2, 4, 6 ].map(x => x + 3))
 ```
+![p9](https://user-images.githubusercontent.com/124679059/220867084-b2581a50-8a49-40f0-9f0a-e11b1b6af23d.PNG)
 
