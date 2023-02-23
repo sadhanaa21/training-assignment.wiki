@@ -134,5 +134,62 @@ for(let i = 0; i < students.length; i++) {
   }
 }
 console.log(presentStudent);
+```
+with filter-  
+
+```
+var students = [
+  { name: 'John James', status: true},
+  { name: 'Micheal Obi', status: false },
+  { name: 'Bola Ade', status: true },
+  { name: 'Emmanuel', status: false },
+  { name: 'Faithfulness Alamu', status: true },
+];
+var presentStudent =students.filter(student => student.status == true);
+console.log(presentStudent);
+```
+Reduce-  
+This method executes a callback function on every element in the array, which results in a single value. The method accepts two arguments:
+* Callback function
+* Initial value
+
+Program to add number of an array
+without reduce  
+```
+var numbers = [10, 29, 11, 43, 37];
+let addition = 0;
+for(let i = 0; i < numbers.length; i++) {
+  addition = addition + numbers[i];
+}
+console.log(addition);
+```
+with reduce -
+```
+const numbers = [10, 29, 11, 43, 37];
+const addition = numbers.reduce((sum, value) => sum + value, 10);
+console.log(addition); 
+```
+
+Arity
+Arity is the number of arguments that a function takes.
+
+```
+var display = function(value)
+{
+    console.log (value);
+}
+
+var sum = function(first, second)
+{
+    console.log (first+second);
+}
+display(100)
+sum(10,30)
+```
+
+
+
+
+
 
 
