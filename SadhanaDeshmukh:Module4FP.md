@@ -197,7 +197,7 @@ sum(10,30)
 ```
 ![p7](https://user-images.githubusercontent.com/124679059/220866625-19ed5672-0402-4f63-9983-86c623b08f7d.PNG)
 
-### **Curried Functions-**
+### **Curried Functions**
 Currying is the transformation of a function with multiple arguments into a sequence of single-argument functions. That means converting a function like this f(a, b, c, ...) into a function like this f(a)(b)(c)...   
 Normally we write -
 
@@ -221,11 +221,27 @@ console.log(isGreaterThan(3)(5))
 ```
 ![p8](https://user-images.githubusercontent.com/124679059/220866995-7305a805-3484-4150-94eb-9012759c837e.PNG)
 
-### **Functors-**
+### **Functors**
 A functor is simply something that can be mapped over. In OOP-speak, we’d call it a ‘Mappable’ instead. An array can be mapped over — you can map a function over an array as -
 
 ```
 console.log([ 2, 4, 6 ].map(x => x + 3))
 ```
 ![p9](https://user-images.githubusercontent.com/124679059/220867084-b2581a50-8a49-40f0-9f0a-e11b1b6af23d.PNG)
+
+### Closure 
+A closure is a feature of JavaScript that allows inner functions to access their outer scope. Closure helps in binding a function to its outer boundary and is created automatically whenever a function is created. 
+
+```
+function outer()
+{
+    var b = 1;
+    function inner(){
+        return b;
+    }
+    return inner;
+}
+```
+
+
 
