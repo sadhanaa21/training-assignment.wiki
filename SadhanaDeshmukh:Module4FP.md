@@ -3,11 +3,11 @@
 * In object-oriented programming (OOP), we create “objects”, which are structures that have data and methods related to it. 
 * In functional programming, everything is a function. Functional programming tries to keep data and behavior separate, and OOP brings those concepts together.  
 
-**Rules of functional programming -** 
+### **Rules of functional programming -** 
 > **Data is immutable:** If you want to change data, such as an array, you return a new array with the changes, not the original.  
 > **Functions are stateless:** The function always gives the same return value for the same arguments.
 
-**Best practices that you should generally follow:**  
+### **Best practices that you should generally follow:**  
 1. Your functions should accept at least one argument.  
 1. Your functions should return data, or another function.
 1. Don’t use loops.
@@ -34,8 +34,9 @@ Functional programming (FP) is an approach to software development that uses pur
 * Writing pure functions are easy but combining them with the rest of the application and I/O operations is a difficult task.
 * Immutable values and recursion can lead to decrease in performance.
 
+# Important terms in functional programming
 
-**Immutability / Referential transparency:**
+### **Immutability / Referential transparency:**
 1. In functional programs variables once defined do not change their value throughout the program.
 1. Functional programs do not have assignment statements. 
 1. If we have to store some value, we define new variables instead. 
@@ -47,7 +48,7 @@ x = x + 1 // here value of x has been changed so,
 // it is not referential transparent.
 ```
 
-**Function Composition:**
+### **Function Composition:**
 It's the application of a function to the output of another function. e.g. 
 ```
 const deductTaxes = (grossSalary) => grossSalary * 0.8
@@ -56,7 +57,7 @@ const addBonus = (grossSalary) => grossSalary + 500
 const netSalary = addBonus(deductTaxes(2000))
 ```
 
-Deterministic Functions 
+### Deterministic Functions 
 A function is deterministic if, given the same input, it returns the same output. For example:
 ```
 const joinWithComma = (names) => names.join(', ')
@@ -66,7 +67,7 @@ console.log(joinWithComma(["Shrek", "Donkey"])) // Prints Shrek,
 ```
 A common non-deterministic function is Math.random which will give a new value each time.
 
-**Pure functions:**
+### **Pure functions:**
 A pure function is a function that is deterministic and has no side effects.
 These functions have two main properties.  
 * First, they always produce the same output for same arguments irrespective of anything else. 
@@ -80,7 +81,7 @@ The pure function’s only result is the value it returns. e.g.
     console.log(calculateGST(15))
 ```
 
-**Recursion**: 
+### **Recursion**: 
 1. There are no “for” or “while” loop in functional languages. 
 1. Iteration in functional languages is implemented through recursion. 
 1. Recursive functions repeatedly call themselves, until it reaches the base case. 
@@ -94,13 +95,13 @@ fib(n)
 
 ```
 
-**Higher Order function:**
+### **Higher Order function:**
 The functions which take at least one function as parameter or returns a function as it results or performs both is called Higher Order Function. It is a great tool when it comes to functional programming. There are three important functions -  
 * map()
 * filter()
 * reduce()
 
-Program to double elements of an array 
+**Program to double elements of an array**  
 without map
 ```
 const num = [10, 20, 30];
@@ -117,7 +118,7 @@ const num10 = num.map(i => i * 2);
 console.log(num10);
 ```
 
-Program to check which students are present 
+**Program to check which students are present** 
 without filter
 ```
 var students = [
@@ -148,12 +149,12 @@ var students = [
 var presentStudent =students.filter(student => student.status == true);
 console.log(presentStudent);
 ```
-Reduce-  
+**Reduce-**    
 This method executes a callback function on every element in the array, which results in a single value. The method accepts two arguments:
 * Callback function
 * Initial value
 
-Program to add number of an array
+**Program to add number of an array**
 without reduce  
 ```
 var numbers = [10, 29, 11, 43, 37];
@@ -170,7 +171,7 @@ const addition = numbers.reduce((sum, value) => sum + value, 10);
 console.log(addition); 
 ```
 
-Arity
+**Arity**
 Arity is the number of arguments that a function takes.
 
 ```
@@ -186,10 +187,33 @@ var sum = function(first, second)
 display(100)
 sum(10,30)
 ```
+**Curried Functions-**
+Currying is the transformation of a function with multiple arguments into a sequence of single-argument functions. That means converting a function like this f(a, b, c, ...) into a function like this f(a)(b)(c)...   
+Normally we write -
 
+```
+function isGreaterThan(a, b) {
+  return b > a;
+}
 
+console.log(isGreaterThan(3,5))
+```
 
+By currying this program -
 
+```
+function isGreaterThan(a) {
+  return function(b) {
+    return b > a;
+  }
+}
+console.log(isGreaterThan(3)(5))
+```
 
+**Functors-**
+A functor is simply something that can be mapped over. In OOP-speak, we’d call it a ‘Mappable’ instead. An array can be mapped over — you can map a function over an array as -
 
+```
+console.log([ 2, 4, 6 ].map(x => x + 3))
+```
 
