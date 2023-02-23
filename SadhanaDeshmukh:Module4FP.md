@@ -239,9 +239,13 @@ function outer()
     function inner(){
         return b;
     }
+    b=10;
     return inner;
 }
+var inner=outer();
+console.log(inner());
 ```
+![p10](https://user-images.githubusercontent.com/124679059/220891378-3f51a780-e842-4557-88ec-baff9ec1dd56.PNG)
 
 
 
