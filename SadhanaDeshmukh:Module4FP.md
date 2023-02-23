@@ -171,7 +171,7 @@ const addition = numbers.reduce((sum, value) => sum + value, 10);
 console.log(addition); 
 ```
 
-**Arity**
+### **Arity**
 Arity is the number of arguments that a function takes.
 
 ```
@@ -187,7 +187,7 @@ var sum = function(first, second)
 display(100)
 sum(10,30)
 ```
-**Curried Functions-**
+### **Curried Functions-**
 Currying is the transformation of a function with multiple arguments into a sequence of single-argument functions. That means converting a function like this f(a, b, c, ...) into a function like this f(a)(b)(c)...   
 Normally we write -
 
@@ -210,7 +210,7 @@ function isGreaterThan(a) {
 console.log(isGreaterThan(3)(5))
 ```
 
-**Functors-**
+### **Functors-**
 A functor is simply something that can be mapped over. In OOP-speak, we’d call it a ‘Mappable’ instead. An array can be mapped over — you can map a function over an array as -
 
 ```
