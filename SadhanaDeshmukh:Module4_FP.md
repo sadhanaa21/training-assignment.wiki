@@ -257,7 +257,7 @@ if we want to create a program to add anything by 1 then we may write something 
 
 ![i1](https://user-images.githubusercontent.com/124679059/221486146-9dc7e5f9-3e68-4128-bb9a-618b3241af07.PNG)
 
-And what if we want to perform this task by minus of subtraction operation as well. It will become much more complex.
+And what if we want to perform this task by minus or subtraction operation as well. It will become much more complex.
 Which can be done in much more easy and effective way by using functors, like this-
 
 ![i2](https://user-images.githubusercontent.com/124679059/221488287-31976780-42e5-482c-8148-6d2f6d0b4f88.png)
@@ -281,6 +281,5 @@ var inner=outer();
 console.log(inner());
 ```
 ![p10](https://user-images.githubusercontent.com/124679059/220891378-3f51a780-e842-4557-88ec-baff9ec1dd56.PNG)
-
 
 
