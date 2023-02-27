@@ -227,7 +227,58 @@ A functor is simply something that can be mapped over. In OOP-speak, we’d call
 ```
 console.log([ 2, 4, 6 ].map(x => x + 3))
 ```
-![p9](https://user-images.githubusercontent.com/124679059/220867084-b2581a50-8a49-40f0-9f0a-e11b1b6af23d.PNG)
+
+if we want to create a program to add anything by 1 then we may write something like this -
+
+```
+function plusl(value) {
+if (Array.isArray(value)) {
+var newArray = []
+for(var i=0; i<value.length;i++) 
+newArray [i] = value[i] + 1
+return newArray
+}
+if(typeof value === 'string') 
+{
+var chars = value.split('')
+var newCharArray = []
+for(var i=0; i<chars.length;i++) 
+newCharArray[i] =String. fromCharCode(chars[i].charCodeAt(0) + 1)
+
+return newCharArray.join('')
+}
+return value + 1
+}
+console. log(plusl('ABC')) 
+console. log(plusl([1,2,3,4,5])) 
+console. log(plusl(8)) 
+```
+![i1](https://user-images.githubusercontent.com/124679059/221486146-9dc7e5f9-3e68-4128-bb9a-618b3241af07.PNG)
+
+And what if we want to perform this task by minus of subtraction operation as well. It will become much more complex.
+Which can be done in much more easy and effective way by using functors, like this-
+
+```
+function stringFunctor(value,fn){
+    var chars = value.split("")
+    return chars.map(function(char){
+        return String.fromCharCode(fn(char.charCodeAt(0)))
+    }).join("")
+} 
+function minus1(value){
+    return value-1;
+}
+function plus1(value){
+return value + 1
+}
+console. log(stringFunctor('ABC',plus1)) 
+console. log(stringFunctor('XYZ',minus1)) 
+console. log([1,2,3,4,5].map(plus1)) 
+console. log([1,2,3,4,5].map(minus1)) 
+console. log(plus1(8))
+console. log(minus1(8))
+```
+![i2](https://user-images.githubusercontent.com/124679059/221488287-31976780-42e5-482c-8148-6d2f6d0b4f88.png)
 
 ### Closure 
 A closure is a feature of JavaScript that allows inner functions to access their outer scope. Closure helps in binding a function to its outer boundary and is created automatically whenever a function is created. 
