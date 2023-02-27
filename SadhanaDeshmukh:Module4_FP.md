@@ -202,7 +202,8 @@ sum(10,30)
 ![p7](https://user-images.githubusercontent.com/124679059/220866625-19ed5672-0402-4f63-9983-86c623b08f7d.PNG)
 
 ### **Curried Functions**
-Currying is the transformation of a function with multiple arguments into a sequence of single-argument functions. That means converting a function like this f(a, b, c, ...) into a function like this f(a)(b)(c)...   
+* Currying is the transformation of a function with multiple arguments into a sequence of single-argument functions. 
+* That means converting a function like this f(a, b, c, ...) into a function like this f(a)(b)(c)...   
 Normally we write -
 
 ```
@@ -265,7 +266,8 @@ Which can be done in much more easy and effective way by using functors, like th
 There are some more functors as well other than map, we have filter, reduce but **forEach** is not a functor because it take value for sure unwrap process the data but it does not returns anything that's why it is not a functor.
  
 ### Closure 
-A closure is a feature of JavaScript that allows inner functions to access their outer scope. Closure helps in binding a function to its outer boundary and is created automatically whenever a function is created. 
+* A closure is a feature of JavaScript that allows inner functions to access their outer scope. 
+* Closure helps in binding a function to its outer boundary and is created automatically whenever a function is created. 
 
 ```
 function outer()
