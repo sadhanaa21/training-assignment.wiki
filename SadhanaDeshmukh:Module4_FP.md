@@ -83,6 +83,7 @@ The pure function’s only result is the value it returns. e.g.
     }
     console.log(calculateGST(15))
 ```
+
 ![p3](https://user-images.githubusercontent.com/124679059/220864482-8004e0fb-5fba-4ec0-bc38-c8eaa082989e.PNG)
 
 ### **Recursion**: 
@@ -221,6 +222,27 @@ console.log(isGreaterThan(3)(5))
 ```
 ![p8](https://user-images.githubusercontent.com/124679059/220866995-7305a805-3484-4150-94eb-9012759c837e.PNG)
 
+It is used when we want to reuse the created code or we know that one parameter is going to be fix and other will change accordingly.
+```
+function fun1(val1)
+{
+    return (val2) => {
+        var c=1
+        for(var i=0;i<val1;i++)
+        c=c*val2
+        return c;
+    }
+}
+var square = fun1(2)
+console.log(square(3));  //9
+console.log(square(10)); //100
+
+var cube = fun1(3)
+console.log(cube(4)); //64
+console.log(cube(10)); //1000
+```
+Here we can find multiple of any number by the same function.
+
 ### **Functors**
 A functor is simply something that can be mapped over. In OOP-speak, we’d call it a ‘Mappable’ instead. An array can be mapped over — you can map a function over an array as -
 
@@ -230,56 +252,15 @@ console.log([ 2, 4, 6 ].map(x => x + 3))
 
 if we want to create a program to add anything by 1 then we may write something like this -
 
-```
-function plusl(value) {
-if (Array.isArray(value)) {
-var newArray = []
-for(var i=0; i<value.length;i++) 
-newArray [i] = value[i] + 1
-return newArray
-}
-if(typeof value === 'string') 
-{
-var chars = value.split('')
-var newCharArray = []
-for(var i=0; i<chars.length;i++) 
-newCharArray[i] =String. fromCharCode(chars[i].charCodeAt(0) + 1)
-
-return newCharArray.join('')
-}
-return value + 1
-}
-console. log(plusl('ABC')) 
-console. log(plusl([1,2,3,4,5])) 
-console. log(plusl(8)) 
-```
 ![i1](https://user-images.githubusercontent.com/124679059/221486146-9dc7e5f9-3e68-4128-bb9a-618b3241af07.PNG)
 
 And what if we want to perform this task by minus of subtraction operation as well. It will become much more complex.
 Which can be done in much more easy and effective way by using functors, like this-
 
-```
-function stringFunctor(value,fn){
-    var chars = value.split("")
-    return chars.map(function(char){
-        return String.fromCharCode(fn(char.charCodeAt(0)))
-    }).join("")
-} 
-function minus1(value){
-    return value-1;
-}
-function plus1(value){
-return value + 1
-}
-console. log(stringFunctor('ABC',plus1)) 
-console. log(stringFunctor('XYZ',minus1)) 
-console. log([1,2,3,4,5].map(plus1)) 
-console. log([1,2,3,4,5].map(minus1)) 
-console. log(plus1(8))
-console. log(minus1(8))
-```
 ![i2](https://user-images.githubusercontent.com/124679059/221488287-31976780-42e5-482c-8148-6d2f6d0b4f88.png)
 
+There are some more functors as well other than map, we have filter, reduce but **forEach** is not a functor because it take value for sure unwrap process the data but it does not returns anything that's why it is not a functor.
+ 
 ### Closure 
 A closure is a feature of JavaScript that allows inner functions to access their outer scope. Closure helps in binding a function to its outer boundary and is created automatically whenever a function is created. 
 
