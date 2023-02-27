@@ -49,7 +49,10 @@ x = x + 1 // here value of x has been changed so,
 ```
 
 ### **Function Composition:**
-It's the application of a function to the output of another function. e.g. 
+* Composition is the process of composing small units into bigger units that solve bigger problems.
+* Where Input of one function comes from the output of previous one.
+* It's the application of a function to the output of another function. e.g. 
+
 ```
 const deductTaxes = (grossSalary) => grossSalary * 0.8
 const addBonus = (grossSalary) => grossSalary + 500
