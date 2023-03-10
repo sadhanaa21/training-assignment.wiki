@@ -489,7 +489,7 @@ CREATE [OR REPLACE] VIEW view_name AS
 SELECT columns    
 FROM tables    
 [WHERE conditions];    
-
+```
 All other commands are same for insertion, deletion, updation but we have to write view instead of column
 
 # LOCKS
