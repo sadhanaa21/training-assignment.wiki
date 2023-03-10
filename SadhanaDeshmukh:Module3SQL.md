@@ -474,5 +474,48 @@ REFERENCES Students (S_Id)
 * but when it taken individually it does not guarantee uniqueness.
 * a primary key that is made by the combination of more than one attribute is known as a composite key.
 
+# VIEW 
+* A view is a database object that has no values. 
+* Its contents are based on the base table. 
+* It contains rows and columns similar to the real table. 
+* In MySQL, the View is a virtual table created by a query by joining one or more tables. 
+* It is operated similarly to the base table but does not contain any data of its own. 
+* The View and table have one main difference that the views are definitions built on top of other tables (or views). 
+* If any changes occur in the underlying table, the same changes reflected in the View also.  
+          
+Create view
+```
+CREATE [OR REPLACE] VIEW view_name AS    
+SELECT columns    
+FROM tables    
+[WHERE conditions];    
 
+All other commands are same for insertion, deletion, updation but we have to write view instead of column
 
+# LOCKS
+
+* A lock is a mechanism associated with a table used to restrict the unauthorized access of the data in a table. 
+* MySQL allows a client session to acquire a table lock explicitly to cooperate with other sessions to access the table's data. 
+* MySQL also allows table locking to prevent it from unauthorized modification into the same table during a specific period.
+* A session in MySQL can acquire or release locks on the table only for itself. 
+* Therefore, one session cannot acquire or release table locks for other sessions. 
+* It is to note that we must have a TABLE LOCK and SELECT privileges for table locking.
+* Table Locking in MySQL is mainly used to solve concurrency problems.
+* It will be used while running a transaction, 
+* i.e., first read a value from a table (database) and then write it into the table (database).
+
+### READ LOCK 
+This lock allows a user to only read the data from a table.
+### WRITE LOCK
+This lock allows a user to do both reading and writing into a table.
+
+We have specified the table name on which we want to acquire a lock after the LOCK TABLES keywords. 
+We can specify the lock type, either READ or WRITE.
+```
+LOCK TABLES table_name [READ | WRITE];  
+```
+We can also lock more than one table in SQL by using a list of comma-separated table's names with lock types. 
+See the below syntax:
+```
+LOCK TABLES tab_name1 [READ | WRITE], tab_name2 [READ | WRITE],...... ; 
+```
