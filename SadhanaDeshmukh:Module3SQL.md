@@ -375,6 +375,104 @@ OR
 SELECT * FROM table_name ORDER BY column_name asc;
 ``` 
 
+#SQL JOINS
+* The join takes records from two or more tables in a database and combines it together
+* If you want to access more than one table through a select statement.
+* If you want to combine two or more table then join statement is used .
+* It combines rows of that tables in one table and one can retrieve the information by a SELECT statement.
+**Types of joins -**
+1. INNER JOIN
+1. LEFT JOIN
+1. RIGHT JOIN 
+1. FULL JOIN
+
+### INNER JOIN
+* The INNER JOIN keyword selects all rows from both the tables as long as the condition is satisfied. 
+* This keyword will create the result-set by combining all rows from both the tables where the condition satisfies 
+* i.e value of the common field will be the same. 
+```
+SELECT table1.column1,table1.column2
+FROM table1 
+INNER JOIN table2
+ON table1.matching_column = table2.matching_column;
+```
+### LEFT JOIN
+* The left join returns all the values from the left table and 
+* It also includes matching values from right table
+* If there are no matching join value it returns NULL.
+```
+SELECT table1.column1, table2.column2....  
+FROM table1   
+LEFT JOIN table2  
+ON table1.column_field = table2.column_field;  
+```
+### RIGHT JOIN
+* The right join returns all the values from the rows of right table. 
+* It also includes the matched values from left table 
+* But if there is no matching in both tables, it returns NULL.
+```
+SELECT table1.column1, table2.column2.....  
+FROM table1   
+RIGHT JOIN table2  
+ON table1.column_field = table2.column_field;  
+```
+### FULL JOIN
+* The full join is the result of combination of both left and right outer join 
+* And the join tables have all the records from both tables. 
+* It puts NULL on the place of matches not found.
+```
+SELECT *  
+FROM table1  
+FULL OUTER JOIN table2  
+ON table1.column_name = table2.column_name;  
+```
+# KEYS 
+### PRIMARY KEY
+A column or columns is called primary key (PK) that uniquely identifies each row in the table.
+If you want to create a primary key, you should define a PRIMARY KEY constraint when you create or modify a table.
+When multiple columns are used as a primary key, it is known as composite primary key.
+```
+CREATE TABLE students  
+(  
+S_Id int NOT NULL PRIMARY KEY,  
+LastName varchar (255) NOT NULL,  
+FirstName varchar (255),  
+Address varchar (255),  
+City varchar (255),  
+)  
+
+OR 
+
+ALTER TABLE students  
+ADD PRIMARY KEY (S_Id)  
+```
+### FOREIGN KEY
+
+In the relational databases, a foreign key is a field or a column that is used to establish a link between two tables.
+In simple words you can say that, a foreign key in one table used to point primary key in another table.
+```
+CREATE TABLE orders  
+(  
+O_Id int NOT NULL,  
+Order_No  int NOT NULL,  
+S_Id int,  
+PRIMAY KEY (O_Id),  
+FOREIGN KEY (S_Id) REFERENCES Persons (S_Id)  
+)  
+
+OR
+
+ALTER TABLE Orders  
+ADD CONSTRAINT fk_PerOrders  
+FOREIGN KEY(S_Id)  
+REFERENCES Students (S_Id)  
+```
+### Composite Key
+* A composite key is a combination of two or more columns in a table 
+* that can be used to uniquely identify each row in the table 
+* when the columns are combined uniqueness is guaranteed
+* but when it taken individually it does not guarantee uniqueness.
+* a primary key that is made by the combination of more than one attribute is known as a composite key.
 
 
 
