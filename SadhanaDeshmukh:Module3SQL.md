@@ -132,26 +132,27 @@ SQL (Structured Query Language) is used to perform operations on the records sto
 1. "&& or AND"	=> Conjunction operator
 1. "OR"	=> Inclusion operator
 
-# Queries 
 
-### Database queries
+# Database queries
 For storing data in tables, first we need to create database
-To create database: 
+### To create database: 
 ```
 CREATE DATABASE Database_Name;  
 ```
+### List database
 To check names of database in our device:
 ```
 SHOW DATABASE;
 ```
+### Replace database
 If you want to replace the existing oldDB database, then you have to type the following SQL query:
 ```
 CREATE OR REPLACE DATABASE oldDB ;  
 ```
 
-### Table queries
+# Table queries
 
-**Creating tables**   
+### **Creating tables**   
 To create a table in choose database  
 ```
 CREATE TABLE STUDENTS (  
@@ -163,25 +164,25 @@ PRIMARY KEY (ID)
 ); 
 ```
 
-**Dropping table**                            
+### **Dropping table**                            
 It will delete entire table 
 ```
 DROP TABLE "table_name";  
 ```
 
-**Delete table**                                  
+### **Delete table**                                  
 It is used to delete a particular row from table
 ```
 DELETE FROM table_name [WHERE condition];  
 ```
 
-**TRUNCATE table**       
+### **TRUNCATE table**       
 It is used to delete all the rows from the table.
 ```
 TRUNCATE TABLE tableName;  
 ```
 
-**Rename table**
+### **Rename table**
 The RENAME and ALTER helps us to rename the table_names                        
 RENAME statement                          
 ```
@@ -190,7 +191,7 @@ OR
 ALTER TABLE old_table_name RENAME TO new_table_name;      
 ```
 
-**ALTER statement**
+### **ALTER Table**
 * The ALTER TABLE statement in SQL allows you to add, modify, and delete columns of an existing table. 
 * This statement also allows database users to add and remove various SQL constraints on the existing tables.
 * Any user can also change the name of the table using this statement.
@@ -208,7 +209,7 @@ ALTER TABLE TO DROP PARTICULAR COLUMN
 ALTER TABLE table_name DROP Column column_name; 
 ```  
 
-**Copy table**                                       
+### **Copy table**                                       
 * SELECT INTO statement in Structured Query Language copies the content from one existing table into the new table. 
 * SQL creates the new table by using the structure of the existing table.
 ```
@@ -217,7 +218,7 @@ OR
 SELECT * INTO New_table_name FROM old_table_name WHERE [ condition ] ;
 ```
 
-**Temporary tables**
+### **Temporary tables**
 * Temporary tables can be created at run-time 
 * And can do all kinds of operations that a normal table can do. 
 * These temporary tables are created inside tempdb database.
@@ -250,14 +251,26 @@ User name varchar (50),
 User address varchar (150)  
 )  
 ```
-# Difference between DELETE and TRUNCATE statements
-* The DELETE statement only deletes the rows from the table based on the condition defined by 
-* WHERE clause or delete all the rows from the table when condition is not specified.
-* But it does not free the space containing by the table.
-* The TRUNCATE statement is used to delete all the rows from the table and free the containing space.
-* On comparing TRUNCATE & DROP, drop delete all existence of table, while truncate clears the data only.
+# Select statements
 
+### SELECT FROM TABLE
+SELECT Column_Name_1, Column_Name_2, ....., Column_Name_N FROM Table_Name;  
+SELECT * FROM table_name;  
 
+### SELECT UNIQUE
+SELECT UNIQUE is an old syntax which was used in oracle description but later ANSI standard defines DISTINCT as the official keyword.
+SELECT UNIQUE column_name  
+FROM table_name;  
+
+### SELECT DISTINCT
+The SQL DISTINCT command is used with SELECT key word to retrieve only distinct or unique data.
+SELECT DISTINCT column_name ,column_name  
+FROM  table_name;  
+
+### SELECT TOP
+The SELECT TOP statement in SQL shows the limited number of records or rows from the database table. 
+The TOP clause in the statement specifies how many rows are returned. 
+SELECT TOP 3 Column_Name_1, Column_Name_2 FROM table_name;   
 
 
 
