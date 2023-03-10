@@ -251,30 +251,94 @@ User name varchar (50),
 User address varchar (150)  
 )  
 ```
+### Difference between DELETE and TRUNCATE statements
+* The DELETE statement only deletes the rows from the table based on the condition defined by 
+* WHERE clause or delete all the rows from the table when condition is not specified.
+* But it does not free the space containing by the table.
+* The TRUNCATE statement is used to delete all the rows from the table and free the containing space.
+* On comparing TRUNCATE & DROP, drop delete all existence of table, while truncate clears the data only.
+
 # Select statements
 
 ### SELECT FROM TABLE
+```
 SELECT Column_Name_1, Column_Name_2, ....., Column_Name_N FROM Table_Name;  
+OR
 SELECT * FROM table_name;  
-
+```
 ### SELECT UNIQUE
 SELECT UNIQUE is an old syntax which was used in oracle description but later ANSI standard defines DISTINCT as the official keyword.
+```
 SELECT UNIQUE column_name  
 FROM table_name;  
-
+```
 ### SELECT DISTINCT
 The SQL DISTINCT command is used with SELECT key word to retrieve only distinct or unique data.
+```
 SELECT DISTINCT column_name ,column_name  
 FROM  table_name;  
-
+```
 ### SELECT TOP
-The SELECT TOP statement in SQL shows the limited number of records or rows from the database table. 
-The TOP clause in the statement specifies how many rows are returned. 
+* The SELECT TOP statement in SQL shows the limited number of records or rows from the database table. 
+* The TOP clause in the statement specifies how many rows are returned. 
+```
 SELECT TOP 3 Column_Name_1, Column_Name_2 FROM table_name;   
+```
+# SQL CLAUSE
 
+### WHERE clauses
+* WHERE clauses are not mandatory clauses. 
+* But it can be used to limit the number of rows affected by a select statement or returned by a query.
+* Actually, it filters the records. It returns only those queries which fulfill the specific conditions.
+* WHERE clause is used in SELECT, UPDATE, DELETE statement etc.
+```
+SELECT column1, column 2, ... column n  
+FROM    table_name  
+WHERE [conditions]  
+```
 
+**AND**                     
+* The SQL AND condition is used in SQL query to create two or more conditions to be met.
+* It is used in SQL SELECT, INSERT, UPDATE and DELETE
+```
+SELECT * FROM employee WHERE Department = "IT" AND Location = "Chennai";  
+```
 
+**OR**
+* The SQL OR condition is used in SQL query to create a SQL statement where records are returned when any one condition met. 
+* It can be used in a SELECT statement, INSERT statement, UPDATE statement or DELETE statement.
+```
+SELECT columns FROM tables WHERE condition 1 OR condition 2;  
+```
 
+**AS** 
+* The As is used to give alice name to the column or table   
+* SELECT Column_Name1 AS New_Column_Name FROM Table_Name;    
+
+### **GROUP BY**
+* Group By statement is used for organizing similar data into groups. 
+* The data is further organized with the help of equivalent function.
+* It means, if different rows in a precise column have the same values, it will arrange those rows in a group.
+* The SELECT statement is used with the GROUP BY clause in the SQL query.
+* WHERE clause is placed before the GROUP BY clause in SQL.
+* ORDER BY clause is placed after the GROUP BY clause in SQL.
+```
+SELECT column1, aggregate function(column2)  
+FROM table_name  
+WHERE condition  
+GROUP BY column1, column2  
+ORDER BY column1, column2;  
+```
+
+### **HAVING clause**
+* The HAVING clause places the condition in the groups defined by the GROUP BY clause in the SELECT statement.
+* This SQL clause is implemented after the 'GROUP BY' clause in the 'SELECT' statement.
+```
+SELECT column_Name1, aggregate_function_name(column_Name) 
+FROM table_name 
+GROUP BY column_Name1 
+HAVING condition;  
+```
 
 
 
