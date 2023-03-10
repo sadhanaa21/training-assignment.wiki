@@ -250,7 +250,6 @@ User name varchar (50),
 User address varchar (150)  
 )  
 ```
-
 # Difference between DELETE and TRUNCATE statements
 * The DELETE statement only deletes the rows from the table based on the condition defined by 
 * WHERE clause or delete all the rows from the table when condition is not specified.
