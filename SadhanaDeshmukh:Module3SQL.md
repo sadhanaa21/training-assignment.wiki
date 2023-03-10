@@ -375,7 +375,7 @@ OR
 SELECT * FROM table_name ORDER BY column_name asc;
 ``` 
 
-#SQL JOINS
+# JOINS
 * The join takes records from two or more tables in a database and combines it together
 * If you want to access more than one table through a select statement.
 * If you want to combine two or more table then join statement is used .
@@ -519,3 +519,67 @@ See the below syntax:
 ```
 LOCK TABLES tab_name1 [READ | WRITE], tab_name2 [READ | WRITE],...... ; 
 ```
+# Control flow statements
+### IF
+* The IF function is one of the parts of the MySQL control flow function, which returns a value based on the given conditions. 
+* In other words, the IF function is used for validating a function in MySQL. 
+* The IF function returns a value YES when the given condition evaluates to true 
+* And returns a NO value when the condition evaluates to false. 
+* It returns values either in a string or numeric form depending upon the context in which this function is used. 
+* Sometimes, this function is known as IF-ELSE and IF THAN ELSE function.
+* Syntax : IF ( expression 1, expression 2, expression 3)  
+```
+SELECT IF(200>350,'YES','NO');  
+SELECT IF(251 = 251,' Correct','Wrong');  
+```
+### IFNULL
+* The IFNULL function accepts two expressions & if the first expression is not null, it returns the first arguments.
+* If the first expression is null, it returns the second argument. 
+* This function returns either string or numeric value, depending on the context where it is used.
+* Syntax : IFNULL (Expression1, Expression2)  
+```
+SELECT IFNULL("Hello", "javaTpoint");  
+```
+### NULLIF
+* The NULLIF function accepts two expressions, 
+* and if the first expression is equal to the second expression, 
+* it returns the NULL. Otherwise, it returns the first expression.
+* Syntax : NULLIF (Expression1, Expression2)  
+```
+SELECT NULLIF("javaTpoint", "javaTpoint");  
+```
+### CASE 
+* The CASE expression validates various conditions and returns the result when the first condition is true.
+* Once the condition is met, it stops traversing and gives the output. 
+* If it will not find any condition true, it executes the else block. 
+* When the else block is not found, it returns a NULL value. 
+* The main goal of MySQL CASE statement is to deal with multiple IF statements in the SELECT clause.
+```
+SELECT CASE 1 WHEN 1 THEN 'one' WHEN 2 THEN 'two' ELSE 'more' END;  
+```
+
+# Normalization
+* Normalization is the process of organizing data in a relational database to reduce redundancy and dependency. 
+* It is a technique used to eliminate data anomalies and improve database efficiency.
+* Normalization helps to ensure data consistency and integrity in a database, as well as improving database performance and reducing storage requirements. 
+* However, excessive normalization can lead to increased complexity and decreased performance, so it is important to 
+* find the right balance between normalization and denormalization for each specific use case.
+* There are several levels of normalization, with each level having a set of rules that define the requirements for a table to be considered normalized.
+
+**The most commonly used levels of normalization are:**
+
+### First Normal Form (1NF):
+* A table is in 1NF if it has a primary key and every column contains atomic (indivisible) values.
+* This eliminates repeating groups of data in a single row and ensures that every row has a unique identifier.
+
+### Second Normal Form (2NF):
+* A table is in 2NF if it is in 1NF and every non-key column is fully dependent on the primary key.
+* This eliminates partial dependencies in a table, where a non-key column depends on only a part of the primary key.
+
+### Third Normal Form (3NF):
+* A table is in 3NF if it is in 2NF and every non-key column is independent of each other.
+* This eliminates transitive dependencies in a table, where a non-key column depends on another non-key column, rather than on the primary key.
+
+### Boyce-Codd Normal Form (BCNF):
+* A table is in BCNF if it is in 3NF and for every functional dependency A -> B, A is a super key.
+* This eliminates certain types of data anomalies that can occur in 3NF tables where a non-key attribute determines another non-key attribute.
