@@ -163,34 +163,54 @@ PRIMARY KEY (ID)
 ); 
 ```
 
-**Dropping table**
+**Dropping table**                            
 It will delete entire table 
 ```
 DROP TABLE "table_name";  
 ```
-**Delete table**
+
+**Delete table**                                  
 It is used to delete a particular row from table
 ```
 DELETE FROM table_name [WHERE condition];  
 ```
-**TRUNCATE table**
+
+**TRUNCATE table**       
 It is used to delete all the rows from the table.
 ```
 TRUNCATE TABLE tableName;  
 ```
+
 **Rename table**
-The RENAME and ALTER helps us to rename the table_names
-RENAME statement 
+The RENAME and ALTER helps us to rename the table_names                        
+RENAME statement                          
 ```
 RENAME old_table _name To new_table_name ; 
-```
-ALTER statement 
-```
+OR
 ALTER TABLE old_table_name RENAME TO new_table_name;      
 ```
-**Copy table**
-SELECT INTO statement in Structured Query Language copies the content from one existing table into the new table. 
-SQL creates the new table by using the structure of the existing table.
+
+**ALTER statement**
+* The ALTER TABLE statement in SQL allows you to add, modify, and delete columns of an existing table. 
+* This statement also allows database users to add and remove various SQL constraints on the existing tables.
+* Any user can also change the name of the table using this statement.
+
+ALTER TABLE ADD Column
+```
+ALTER TABLE table_name ADD column_name column-definition;  
+```
+ALTER TABLE TO CHANGE DEFINATION OF COLUMN 
+``` 
+ALTER TABLE table_name MODIFY existing_column_name new_column_definition;  
+```
+ALTER TABLE TO DROP PARTICULAR COLUMN
+``` 
+ALTER TABLE table_name DROP Column column_name; 
+```  
+
+**Copy table**                                       
+* SELECT INTO statement in Structured Query Language copies the content from one existing table into the new table. 
+* SQL creates the new table by using the structure of the existing table.
 ```
 SELECT * INTO New_table_name FROM old_table_name;  
 OR
@@ -198,7 +218,6 @@ SELECT * INTO New_table_name FROM old_table_name WHERE [ condition ] ;
 ```
 
 **Temporary tables**
-
 * Temporary tables can be created at run-time 
 * And can do all kinds of operations that a normal table can do. 
 * These temporary tables are created inside tempdb database.
@@ -231,7 +250,6 @@ User name varchar (50),
 User address varchar (150)  
 )  
 ```
-
 
 # Difference between DELETE and TRUNCATE statements
 * The DELETE statement only deletes the rows from the table based on the condition defined by 
