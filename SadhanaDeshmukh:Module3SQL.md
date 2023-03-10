@@ -115,3 +115,140 @@ SQL (Structured Query Language) is used to perform operations on the records sto
 **YEAR**	
 1. It is used to specify a year in four-digit format. 
 1. Values allowed in four digit format from 1901 to 2155, and 0000.
+
+# Operators
+* The precedence of SQL operators is the sequence in which the 
+* SQL evaluates the different operators in the same expression. 
+* Structured Query Language evaluates those operators first, which have high precedence
+* The operators at the top have high precedence, and 
+* The operators that appear at the bottom have low precedence.
+
+1. "**" =>	Exponentiation operator
+1. "+, -" =>Identity operator, Negation operator
+1. "*, /" =>	Multiplication operator, Division operator
+1. "+, -, ||"=>Addition (plus) operator, subtraction (minus) operator, String Concatenation operator
+1. "=, !=, <, >, <=, >=, IS NULL, LIKE, BETWEEN, IN" =>Comparison Operators
+1. "NOT" => Logical negation operator
+1. "&& or AND"	=> Conjunction operator
+1. "OR"	=> Inclusion operator
+
+# Queries 
+
+### Database queries
+For storing data in tables, first we need to create database
+To create database: 
+```
+CREATE DATABASE Database_Name;  
+```
+To check names of database in our device:
+```
+SHOW DATABASE;
+```
+If you want to replace the existing oldDB database, then you have to type the following SQL query:
+```
+CREATE OR REPLACE DATABASE oldDB ;  
+```
+
+### Table queries
+
+**Creating tables**   
+To create a table in choose database  
+```
+CREATE TABLE STUDENTS (  
+ID INT NOT NULL,  
+NAME VARCHAR (20) NOT NULL,  
+AGE INT NOT NULL,  
+ADDRESS CHAR (25),  
+PRIMARY KEY (ID)  
+); 
+```
+
+**Dropping table**
+It will delete entire table 
+```
+DROP TABLE "table_name";  
+```
+**Delete table**
+It is used to delete a particular row from table
+```
+DELETE FROM table_name [WHERE condition];  
+```
+**TRUNCATE table**
+It is used to delete all the rows from the table.
+```
+TRUNCATE TABLE tableName;  
+```
+**Rename table**
+The RENAME and ALTER helps us to rename the table_names
+RENAME statement 
+```
+RENAME old_table _name To new_table_name ; 
+```
+ALTER statement 
+```
+ALTER TABLE old_table_name RENAME TO new_table_name;      
+```
+**Copy table**
+SELECT INTO statement in Structured Query Language copies the content from one existing table into the new table. 
+SQL creates the new table by using the structure of the existing table.
+```
+SELECT * INTO New_table_name FROM old_table_name;  
+OR
+SELECT * INTO New_table_name FROM old_table_name WHERE [ condition ] ;
+```
+
+**Temporary tables**
+
+* Temporary tables can be created at run-time 
+* And can do all kinds of operations that a normal table can do. 
+* These temporary tables are created inside tempdb database.
+There are two types of temp tables based on the behavior and scope -
+1. Local Temp Variable
+1. Global Temp Variable
+
+**Local Temp Variable**
+* Local temp tables are only available at current connection time. 
+* It is automatically deleted when user disconnects from instances. 
+* It is started with hash (#) sign.
+
+```
+CREATE TABLE #local temp table (  
+User id int,  
+Username varchar (50),  
+User address varchar (150)  
+)  
+```
+
+**Global Temp Variable**
+* Global temp tables name starts with double hash (##). 
+* Once this table is created, it is like a permanent table. 
+* It is always ready for all users and not deleted until the total connection is withdrawn.
+
+```
+CREATE TABLE ##new global temp table (  
+User id int,  
+User name varchar (50),  
+User address varchar (150)  
+)  
+```
+
+
+# Difference between DELETE and TRUNCATE statements
+* The DELETE statement only deletes the rows from the table based on the condition defined by 
+* WHERE clause or delete all the rows from the table when condition is not specified.
+* But it does not free the space containing by the table.
+* The TRUNCATE statement is used to delete all the rows from the table and free the containing space.
+* On comparing TRUNCATE & DROP, drop delete all existence of table, while truncate clears the data only.
+
+
+
+
+
+
+
+
+
+
+
+
+
