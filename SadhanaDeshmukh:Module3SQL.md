@@ -313,7 +313,9 @@ SELECT columns FROM tables WHERE condition 1 OR condition 2;
 
 **AS** 
 * The As is used to give alice name to the column or table   
-* SELECT Column_Name1 AS New_Column_Name FROM Table_Name;    
+```
+SELECT Column_Name1 AS New_Column_Name FROM Table_Name;    
+```
 
 ### **GROUP BY**
 * Group By statement is used for organizing similar data into groups. 
@@ -340,6 +342,8 @@ GROUP BY column_Name1
 HAVING condition;  
 ```
 
+### Order By Clause
+Order by clause is used to order table in an order according to specific column
 
 
 
