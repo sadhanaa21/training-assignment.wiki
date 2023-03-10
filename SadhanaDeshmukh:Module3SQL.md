@@ -190,7 +190,31 @@ RENAME old_table _name To new_table_name ;
 OR
 ALTER TABLE old_table_name RENAME TO new_table_name;      
 ```
+### INSERT ROW
+* SQL INSERT statement is a SQL query. 
+* It is used to insert a single or a multiple records in a table.
+* There are two ways to insert data in a table:
 
+```
+INSERT INTO table_name  
+VALUES (value1, value2, value3....);
+OR
+INSERT INTO table_name (column1, column2, column3....)  
+VALUES (value1, value2, value3.....);  
+```
+### UPDATE ROW
+* SQL UPDATE statement is used to change the data of the records held by tables. 
+* Which rows is to be update, it is decided by a condition. 
+* To specify condition, we use WHERE clause.
+```
+UPDATE table_name SET [column_name1= value1,... column_nameN = valueN] [WHERE condition]  
+```
+### DELETE ROW 
+* The SQL DELETE statement is used to delete rows from a table. 
+* Generally DELETE statement removes one or more records from a table.
+```
+DELETE FROM table_name [WHERE condition];  
+```
 ### **ALTER Table**
 * The ALTER TABLE statement in SQL allows you to add, modify, and delete columns of an existing table. 
 * This statement also allows database users to add and remove various SQL constraints on the existing tables.
@@ -343,9 +367,13 @@ HAVING condition;
 ```
 
 ### Order By Clause
-Order by clause is used to order table in an order according to specific column
-
-
+Order by clause is used to order table in an order according to specific column name in ascending or descending order
+If we are not writing anything with order by then it is considered to be asc.
+```
+SELECT * FROM table_name ORDER BY column_name; 
+OR
+SELECT * FROM table_name ORDER BY column_name asc;
+``` 
 
 
 
