@@ -526,21 +526,21 @@ Shared mode: Denoted by lock-S(Q) transaction can perform read operation, any ot
 Exclusive mode: Denoted by lock-X(Q) , transaction can perform both read/write operations any other transaction can not obtain either shared/exclusive mode lock
 
 Here we have some set of rules that can help us to use locking system efficiently and help us to work concurrently
-### 2 phase locking -
+### Two phase locking 
 * This locking system says, a transaction cannot unlock a resource until is done on applying all its required locks
 * It says there are two phases growing phase and shrinking phase and there is something called as lock point as well
 * growing phase is something when transactions are applying locks on there required resources 
 * lock point is something when transaction has acquired all required locks
 * and the phase where each transaction is unlocking resources is called as shrinking phase
 
-### Conservatives 2 phase locking - 
+### Conservatives 2 phase locking
 This can cause deadlock hence we have a updated version of this which says -
 * We should have knowledge of all required resources before starting the transaction
 * And we apply locks on resources at the beginning only so that our resources cannot be own by someone else and deadlock doesn't happens
 * Here we starts from lock point we don't have growing phase.
 * Possibility of irrecoverable schedules  
 
-### Rigorous 2 phase locking -
+### Rigorous 2 phase locking 
 * Deadlock is not considered to be a big or huge problem in real world while irrecoverable schedules are to solve that problem we have this
 * Ir-recoverability happens because of dirty read problem which is on transaction is reading uncommitted data from another transaction
 * So this locking system says do not unlock any resources if we don't unlock anything then it will not be able to read form another transactions
@@ -548,7 +548,7 @@ This can cause deadlock hence we have a updated version of this which says -
 * Ones we commit every lock hold by that transactions are released automatically.
 * This can reduce concurrency, it is inefficient and deadlock can occur
 
-### Strict 2 phase locking -
+### Strict 2 phase locking 
 * It says why dirty read problem is happening because we are reading uncommitted changes of some other transactions.
 * What we can do it is we should unlock shared lock but not the exclusive lock because if we are reading from a shared lock and its uncommitted dirty read will not be generated.
 * So dirty read is happening just because of exclusive locks which are uncommitted. 
