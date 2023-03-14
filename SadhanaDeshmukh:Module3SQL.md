@@ -575,7 +575,7 @@ SELECT IF(251 = 251,' Correct','Wrong');
 * This function returns either string or numeric value, depending on the context where it is used.
 * Syntax : IFNULL (Expression1, Expression2)  
 ```
-SELECT IFNULL("Hello", "javaTpoint");  
+SELECT IFNULL("Hello", "There");  
 ```
 ### NULLIF
 * The NULLIF function accepts two expressions, 
@@ -583,7 +583,7 @@ SELECT IFNULL("Hello", "javaTpoint");
 * it returns the NULL. Otherwise, it returns the first expression.
 * Syntax : NULLIF (Expression1, Expression2)  
 ```
-SELECT NULLIF("javaTpoint", "javaTpoint");  
+SELECT NULLIF("Tea", "point");  
 ```
 ### CASE 
 * The CASE expression validates various conditions and returns the result when the first condition is true.
