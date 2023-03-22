@@ -201,7 +201,7 @@ sum(10,30)
 ```
 ![p7](https://user-images.githubusercontent.com/124679059/220866625-19ed5672-0402-4f63-9983-86c623b08f7d.PNG)
 
-### **Curried Functions**
+### **Currying**
 * Currying is the transformation of a function with multiple arguments into a sequence of single-argument functions. 
 * That means converting a function like this f(a, b, c, ...) into a function like this f(a)(b)(c)...   
 Normally we write -
