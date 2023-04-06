@@ -9,11 +9,11 @@
 
 **JSON**
 
-It's full from is JavaScript Object Notation.
-It is a lightweight data interchange format that is easy to read and write for humans and machines. 
-It is often used to transmit data between a server and a web application as an alternative to XML. 
-JSON consists of key-value pairs and arrays that can be nested within each other to create complex data structures. 
-JSON data can be easily parsed and manipulated using programming languages like JavaScript, Python, and Java. 
+* It's full from is JavaScript Object Notation.
+* It is a lightweight data interchange format that is easy to read and write for humans and machines. 
+* It is often used to transmit data between a server and a web application as an alternative to XML. 
+* JSON consists of key-value pairs and arrays that can be nested within each other to create complex data structures. 
+* JSON data can be easily parsed and manipulated using programming languages like JavaScript, Python, and Java. 
 
 # Operations in Jolt -
 
