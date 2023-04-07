@@ -72,6 +72,75 @@ Our transformation will be:
 
 It is used to add new fields or objects in JSON if they don't already exist.
 If the field declared in the transformation already exists in the input JSON, the transformation will have no effect. 
+We have an input JSON containing information about Customer:
+```
+{
+  "customer": {
+    "name": "Name Default",
+    "ssn": "123.456.789.10"
+  }
+}
+```
 
+However, we need a JSON that in addition to the name and ssn, also contains the customer's date of birth.
+```
+{
+  "customer": {
+    "name": "Name Default",
+    "ssn": "123.456.789.10",
+    "birthDate": "01/01/1970"
+  }
+}
+```
+Our transformation will be:
+```
+[
+  {
+    "operation": "default",
+    "spec": {
+      "customer": {
+        "birthDate": "01/01/1970"
+      }
+    }
+  }
+]
+```
 
+### Remove
 
+Used to remove fields or objects from a JSON.
+The field to be removed must always be assigned to an empty String, 
+otherwise there will be an error in the transformation and it will not occur.
+
+if We have an input JSON containing information about Customer:
+```
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10",
+    "birthDate": "01/01/1970"
+  }
+}
+```
+However, we need a JSON that only contains the customer's name and ssn:
+```
+{
+  "customer": {
+    "name": "Costumer Default",
+    "ssn": "123.456.789.10"
+  }
+}
+```
+Our transformation will be:
+```
+[
+  {
+    "operation": "remove",
+    "spec": {
+      "customer": {
+        "birthDate": ""
+      }
+    }
+  }
+]
+```
