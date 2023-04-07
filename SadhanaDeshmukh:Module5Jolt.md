@@ -70,8 +70,9 @@ Our transformation will be:
 
 ### Default
 
-It is used to add new fields or objects in JSON if they don't already exist.
-If the field declared in the transformation already exists in the input JSON, the transformation will have no effect. 
+* It is used to add new fields or objects in JSON if they don't already exist.
+* If the field declared in the transformation already exists in the input JSON, the transformation will have no effect. 
+
 We have an input JSON containing information about Customer:
 ```
 {
@@ -108,9 +109,9 @@ Our transformation will be:
 
 ### Remove
 
-Used to remove fields or objects from a JSON.
-The field to be removed must always be assigned to an empty String, 
-otherwise there will be an error in the transformation and it will not occur.
+* Used to remove fields or objects from a JSON.
+* The field to be removed must always be assigned to an empty String, 
+* otherwise there will be an error in the transformation and it will not occur.
 
 if We have an input JSON containing information about Customer:
 ```
@@ -144,3 +145,266 @@ Our transformation will be:
   }
 ]
 ```
+
+### Sort 
+
+* Used to sort fields and objects in a JSON in alphabetical order.
+* The ordering of fields and objects cannot be configured, therefore all JSON will be affected. 
+* Only the fields and objects' names are ordered and not their values.
+
+We have an input JSON containing information about Employee:
+```
+{
+  "employee": {
+    "phone": "9 9999-9999",
+    "name": "Employee Sort",
+    "birthDate": "01/01/1980",
+    "role": "JOLT Analyst"
+  }
+}
+```
+We need all fields contained in the input JSON to be ordered in alphabetical order:
+```
+{
+  "employee": {
+    "birthDate": "01/01/1980",
+    "name": "Employee Sort",
+    "phone": "9 9999-9999",
+    "role": "JOLT Analyst"
+  }
+}
+```
+We just need to define the "spec" object that we always use together with the "operation" field.
+```
+[
+  {
+    "operation": "sort"
+  }
+]
+```
+In Jolt, we can use the "sort" operation to sort an array of objects based on one or more of their properties.    
+Example : Jolt specification that uses the "sort" operation to sort an array of objects based on their "age" property:
+```
+[  {    "operation": "sort",    "spec": {      "age": "asc"    }  }]
+```
+* Here, the "sort" operation is applied to an array of objects, and the "age" property is used as the sorting criteria.    
+* The "asc" value indicates that the sorting should be done in ascending order.           
+* If we want to sort by multiple properties, we can specify an array of properties in the "spec" field, like this:              
+```
+[  {    "operation": "sort",    "spec": {      "age": "asc",      "name": "desc"    }  }]
+```
+
+* In this example, the array of objects will be sorted first by "age" in ascending order, and then by "name" in descending order.
+* Note that the "sort" operation modifies the order of the input array. 
+* If we want to preserve the original order of the input array, 
+* we should use the "shift" operation to copy the sorted array to a new location in the output JSON.
+
+### Cardinality
+
+* In Jolt, "cardinality" refers to the number of elements in an array or the number of keys in an object.
+* Used to transform simple fields and objects into lists of objects and lists to simple fields.
+* When we transform a list of objects to a simple field or object, only the first element of the list will be considered.
+* We can use the "cardinality" function in a Jolt specification to count the number of elements in an array or the number of keys in an object. 
+* The "cardinality" function is useful for tasks such as filtering or modifying an array based on its size, or determining the number of keys in an object.
+
+We can write specifications as :
+```
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "products": "MANY"
+    }
+  }
+]
+```
+Or we can also write like this :
+```
+[
+  {
+    "operation": "cardinality",
+    "spec": {
+      "products": "ONE"
+    }
+  }
+]
+```
+# Wild cards
+
+### &(And)
+* In this example, the "&" symbol is used to create a reference to the entire input JSON object. 
+* The reference is then assigned to the "person" key in the output JSON. 
+* This allows you to access other parts of the input JSON object in later parts of the Jolt specification.
+```
+[{    
+"operation": "shift",    
+"spec": 
+{      
+"firstName": "name.first",      
+"lastName": "name.last",      
+"age": "age",      
+"&": "person"    
+}  
+}]
+```
+* For example, in the "spec" field for the "firstName" and "lastName" keys, 
+* the reference "name" is used to access the "first" and "last" properties of the "name" object in the input JSON.
+* Using references in Jolt can be very useful for simplifying complex specifications and avoiding repetition. 
+* However, it's important to use references carefully and avoid circular references, 
+* as they can cause infinite loops and other issues.
+
+### * (asterisk)
+
+* References all fields and objects in a JSON without changing their name
+* If we want to change some names we can do it as well
+* **Operations**: shift, remove, cardinality, modify-default-beta e modify-overwrite-beta
+
+We have an input JSON containing the customer's data:
+```
+{
+  "name": "Customer Example",
+  "email": "cliente-exemplo@email.com",
+  "document": "1234567890",
+  "birthDate": "10/31/1990",
+  "address": "Customer Example Street"
+}
+``` 
+And we need this data in an object named "customer", but we need to change the "document" field to a field named "ssn":
+```
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "client-example@email.com",
+    "document": "1234567890",
+    "birthDate": "10/31/1990",
+    "address": "Customer Example Street"
+  }
+}
+```
+Our transformation will be:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "*": "customer.&",
+      "document": "customer.ssn"
+    }
+  }
+]
+```
+* Using the wildcard * next to & means that for each field that * finds, & will keep its name and value. 
+* This combined use of wildcards is very useful as it allows us to manipulate a JSON without the need to know and declare its content.
+* In Jolt, the "*" symbol is used as a wildcard to match any key or index in an array. 
+* This can be useful when you want to apply a Jolt operation to all keys or elements in an object or array.
+
+### @ (asperand)
+
+* In Jolt, the @ symbol is also used as part of the syntax for specifying transformations in JSON data.
+* The @ wildcard is used in Jolt transformations to match any value in the input JSON data. 
+* It is used in conjunction with other Jolt transformation specifiers to define the structure and output format of the transformed JSON data.
+
+We have a information in JSON:
+```
+{
+  "key": "code",
+  "value": "123-ABC"
+}
+```
+And we need to group them into a "product" object, relating the "key" field to the "value" field:
+```
+{
+  "product": {
+    "code": "123-ABC"
+  }
+}
+```
+ Our transformation will be:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "value": "product.@(1,key)"
+    }
+  }
+]
+```
+* In "@ (1, key)" we are taking the value of the "key" field to be used as the name of the field that will receive the value of the "value" field ("@value"). 
+* The use of @ in both LHS and RHS involves declaring the level at which we are seeking information and counting levels from level 1 onwards.
+
+### $ (dollar)
+
+References the name of a field or object contained in the input JSON 
+to be used as the value of a field or object in the output JSON. 
+
+We have a input JSON containing product's data:
+```
+{
+  "product": {
+    "name": "Product Example",
+    "value": 10,
+    "category": "CATEG-1",
+    "weight": 25
+  }
+}
+```
+And we need a JSON to know what product information is being provided:
+```
+{
+  "product": [
+    "name",
+    "value",
+    "category",
+    "weight"
+  ]
+}
+```
+
+Our transformation will be:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": {
+          "$": "product[]"
+        }
+      }
+    }
+  }
+]
+``` 
+* What we did was select all (*) the fields of the object "product", 
+* then take the name ($) of each one of them and assign them to a list named "product". 
+* That way we can get the name of each field and not their values.
+
+### # (Hash)
+* If used in LHS, it has the function of entering values ​​manually in the output JSON.
+* In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.
+
+We can use it like this : 
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": "product.&",
+        "#CATEGORY": "product.category"
+      }
+    }
+  }
+]
+```
+The value contained after the wildcard # will always be assigned to the field declared in the RHS, which in our case is the "category" field within the "product" object.
+
+----> RHS <---------
+
+
+
+
+
+
+
