@@ -17,11 +17,61 @@
 
 # Operations in Jolt -
 
+### Shift
 * The "shift" operation in Jolt is used to move data from one location in the input JSON to a new location in the output JSON
 * The "shift" operation uses a specification that defines the mapping between the input and output data.
 * Each rule consists of a "left-hand side" (LHS) and a "right-hand side" (RHS). 
 * The LHS specifies the path in the input JSON where the data should be taken from, while the RHS specifies the path in the output JSON where the data should be moved to.
 
+We have an input JSON containing information about Clients:
+```
+{ 
+  "client": { 
+    "name": "Sample Client", 
+    "birthDate": "02/15/1985", 
+    "address": "Sample Client street, 123",
+    "country": "United States",
+    "number": "8888-8888"
+  } 
+}
+``` 
+And we want a new JSON with the following structure:
+```
+{
+  "customer" : {
+    "fullName" : "Sample Client",
+    "birthDate" : "02/15/1985",
+    "address" : {
+      "street" : "Sample Client street, 123",
+      "country" : "United States"
+    },
+    "phoneNumber" : "8888-8888",
+    "mobileNumber" : "8888-8888"
+  }
+}
+```
+Our transformation will be:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "client": {
+        "name": "customer.fullName",
+        "birthDate": "customer.birthDate",
+        "address": "customer.address.street",
+        "country": "customer.address.country",
+        "number": ["customer.phoneNumber", "customer.mobileNumber"]
+      }
+    }
+  }
+]
+```
+
+### Default
+
+It is used to add new fields or objects in JSON if they don't already exist.
+If the field declared in the transformation already exists in the input JSON, the transformation will have no effect. 
 
 
 
