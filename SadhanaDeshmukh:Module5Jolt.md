@@ -229,6 +229,14 @@ Or we can also write like this :
   }
 ]
 ```
+### Modify-default-beta:
+Modify-default-beta operation is used to modify the values of the fields in the JSON data. It takes a specification of how the values should be modified and returns the updated output. The specification is defined in the form of a JSON object, where keys represent the fields to be modified and values represent the modification to be applied.
+
+### Modify-overwrite-beta:
+Modify-overwrite-beta operation is used to overwrite the values of the fields in the JSON data. It takes a specification of new values and returns the updated output with the new values overwritten. The specification is defined in the form of a JSON object, where keys represent the fields to be overwritten and values represent the new value to be applied.
+It allows using predefined functions at 'jolt' to change values and even the type of elements
+
+
 # Wild cards
 
 ### &(And)
@@ -400,11 +408,155 @@ We can use it like this :
 ```
 The value contained after the wildcard # will always be assigned to the field declared in the RHS, which in our case is the "category" field within the "product" object.
 
-----> RHS <---------
+### | (pipe)
 
+The pipe wildcard is represented by the symbol '|', and can be used to combine multiple transformations in a single Jolt specification.
+Each transformation specified using the pipe wildcard is evaluated in order, from left to right. 
+This means that the output of one transformation can be used as the input for the next.
+The pipe wildcard is useful when you want to apply multiple transformations to the same data, without having to create multiple intermediate objects.
+When using the pipe wildcard, it's important to keep the order of the transformations in mind, as this can affect the final output.
 
+Example:
 
+We have an input JSON containing customer data:
+```
+{
+  "customer": {
+    "fullName": "Customer Example",
+    "email": "customer-example@email.com"
+  }
+}
+```
+And we need a JSON of the following structure:
+```
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "customer-example@email.com"
+  }
+}
+```
+However, in the input JSON, there is the possibility that the field "fullName" comes with the name "customerName", so we need the transformation to be prepared to recognize the two possibilities:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customer": {
+        "fullName|customerName": "customer.nome",
+        "email": "customer.&"
+      }
+    }
+  }
+]
+```
+# Map to List
 
+If we have this input JSON 
+```
+{
+  "fruits": [
+    {
+      "name": "apple",
+      "color": "red"
+    },
+    {
+      "name": "banana",
+      "color": "yellow"
+    },
+    {
+      "name": "orange",
+      "color": "orange"
+    }
+  ]
+}
+```
+If we want this input to be converted like this -
+```
+{
+  "fruits": [
+    {
+      "name": [
+        "apple",
+        "banana",
+        "orange"
+      ]
+    }
+  ]
+}
+```
+Then we will write this spec 
+```
+[  
+{    
+"operation": "shift",    
+"spec": 
+{      
+"fruits": 
+{        
+"*": 
+{          
+"name": "[]."        
+}      
+}    
+}  
+}]
+```
 
+# List to Map
+
+If we have this input JSON
+```
+{
+  "fruits": [
+    {
+      "name": "apple",
+      "color": "red"
+    },
+    {
+      "name": "banana",
+      "color": "yellow"
+    },
+    {
+      "name": "orange",
+      "color": "orange"
+    }
+  ]
+}
+```
+And we want to transfer this input as this below output JSON
+```
+{
+  "apple": {
+    "name": "apple",
+    "color": "red"
+  },
+  "banana": {
+    "name": "banana",
+    "color": "yellow"
+  },
+  "orange": {
+    "name": "orange",
+    "color": "orange"
+  }
+}
+```
+Then we will write this following as transformation spec
+```
+[  
+{    
+"operation": "shift",    
+"spec": 
+{      
+"fruits": 
+{        
+"*": 
+{          
+"@(1,name)": "[&1].&"        
+}      
+}    
+}  
+}]
+```
 
 
