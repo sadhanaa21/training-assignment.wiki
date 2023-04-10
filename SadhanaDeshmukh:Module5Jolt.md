@@ -15,6 +15,22 @@
 * JSON consists of key-value pairs and arrays that can be nested within each other to create complex data structures. 
 * JSON data can be easily parsed and manipulated using programming languages like JavaScript, Python, and Java. 
 
+# Advantages of Jolt:
+
+* Easy to Use: Jolt is a simple and easy-to-use library that provides a simple way of transforming and validating data.
+* Open Source: Jolt is an open-source library that is freely available to download, use and modify.
+* Support for Complex Transformations: Jolt supports complex transformations such as nested objects, arrays, and conditional transformations.
+* High Performance: Jolt is highly performant and can handle large amounts of data quickly and efficiently.
+* Support for Multiple Formats: Jolt supports multiple input and output formats including JSON, XML, and CSV.
+Customizable: Jolt provides a customizable framework that allows developers to create their own transformations and validators.
+
+# Disadvantages of Jolt:
+
+* Limited Language Support: Jolt is primarily designed for Java and does not support other programming languages.
+* Steep Learning Curve: Jolt has a steep learning curve, and developers who are not familiar with the library may find it difficult to use.
+* Limited Community Support: Although Jolt is an open-source library, it has a relatively small community of developers, which may limit the availability of support and resources.
+* Limited Integration Options: Jolt has limited integration options with other tools and platforms, which may limit its usefulness in certain contexts.
+
 # Operations in Jolt -
 
 ### Shift
