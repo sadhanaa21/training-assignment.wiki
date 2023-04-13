@@ -557,20 +557,19 @@ And we want to transfer this input as this below output JSON
 ```
 Then we will write this following as transformation spec
 ```
-[  
-{    
-"operation": "shift",    
-"spec": 
-{      
-"fruits": 
-{        
-"*": 
-{          
-"@(1,name)": "[&1].&"        
-}      
-}    
-}  
-}]
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "fruits": {
+        "*": {
+          "@": "@(0,name)"
+        }
+      }
+    }
+}
+]
+
 ```
 
 
