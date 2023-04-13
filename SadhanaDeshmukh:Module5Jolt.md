@@ -503,20 +503,18 @@ If we want this input to be converted like this -
 ```
 Then we will write this spec 
 ```
-[  
-{    
-"operation": "shift",    
-"spec": 
-{      
-"fruits": 
-{        
-"*": 
-{          
-"name": "[]."        
-}      
-}    
-}  
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "fruits": {
+        "*": {
+          "name": "fruits[#].name"
+        }
+      }
+    }
 }]
+
 ```
 
 # List to Map
