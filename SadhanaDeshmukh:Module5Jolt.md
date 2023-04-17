@@ -277,6 +277,12 @@ It allows using predefined functions at 'jolt' to change values and even the typ
 * However, it's important to use references carefully and avoid circular references, 
 * as they can cause infinite loops and other issues.
 
+![Screenshot (6)](https://user-images.githubusercontent.com/124679059/232496909-ac36910f-3c60-4530-84ea-9cfa8dfe604b.png)
+![Screenshot (7)](https://user-images.githubusercontent.com/124679059/232497506-433124ef-d912-44b0-98e6-f637d8e00098.png)
+![Screenshot (8)](https://user-images.githubusercontent.com/124679059/232497587-86840e2d-2fb6-4870-a49e-959eac24ec69.png)
+![Screenshot (9)](https://user-images.githubusercontent.com/124679059/232497642-33aa939e-c8ee-411f-83d2-bc5f6b681780.png)
+
+
 ### * (asterisk)
 
 * References all fields and objects in a JSON without changing their name
@@ -322,6 +328,11 @@ Our transformation will be:
 * In Jolt, the "*" symbol is used as a wildcard to match any key or index in an array. 
 * This can be useful when you want to apply a Jolt operation to all keys or elements in an object or array.
 
+![Screenshot (4)](https://user-images.githubusercontent.com/124679059/232496752-6ad5a9e7-7bad-4515-8f12-2b35883ca6a9.png)
+
+![Screenshot (14)](https://user-images.githubusercontent.com/124679059/232497213-4d45480f-4f54-4d5e-a9a9-466f703b9943.png)
+
+
 ### @ (asperand)
 
 * In Jolt, the @ symbol is also used as part of the syntax for specifying transformations in JSON data.
@@ -356,6 +367,8 @@ And we need to group them into a "product" object, relating the "key" field to t
 ```
 * In "@ (1, key)" we are taking the value of the "key" field to be used as the name of the field that will receive the value of the "value" field ("@value"). 
 * The use of @ in both LHS and RHS involves declaring the level at which we are seeking information and counting levels from level 1 onwards.
+
+![Screenshot (13)](https://user-images.githubusercontent.com/124679059/232497060-f8edfd89-6562-4f1a-8fb1-b6068c27b03d.png)
 
 ### $ (dollar)
 
