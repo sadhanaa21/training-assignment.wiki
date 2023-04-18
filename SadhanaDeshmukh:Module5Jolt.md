@@ -584,5 +584,37 @@ Then we will write this following as transformation spec
 ]
 
 ```
+# Modify Beta Functions -
 
+### List functions 
 
+* toList - returns args as list
+* firstElement - returns first element
+* lastElement - returns last element
+* elementAt - returns element at # index
+* sort - sorts the list and returns
+* size - returns the size of list
+
+### Type functions
+
+* toInteger - returns toInteger()
+* toLong - returns toLong()
+* toDouble - returns toDouble()
+
+### Math functions
+
+* intSum - return sum of int array.
+* doubleSum - return sum of double array.
+* min - take two arguments and return minimum of them.
+* max - take two arguments and return maximum of them.
+* avg - return average in double.
+* abs - return absolute value.
+* sort - sort the array.
+* divide - returns double value.
+
+### String functions
+
+* concat - concatenate two strings.
+* toUpper - convert string into uppercase.
+* toLower - convert string into lowercase.
+* join - take two arguments and join the array elements together with a character you provided.
