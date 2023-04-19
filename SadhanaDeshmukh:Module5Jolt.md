@@ -484,7 +484,7 @@ However, in the input JSON, there is the possibility that the field "fullName" c
 |------------|-----------|
 |    '*'     |    LHS    |
 |    '$'     |    LHS    |
-|    "|"     |    LHS    |
+|    "\\|"     |    LHS    |
 |    '&'     |    RHS    |
 |    '#'     |    RHS    |
 |    '@'     |    RHS    |
