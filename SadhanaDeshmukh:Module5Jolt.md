@@ -479,11 +479,16 @@ However, in the input JSON, there is the possibility that the field "fullName" c
   }
 ]
 ```
-| Wildcard | Used side |
-|----------|-----------|
-|    *     |    LHS    |
-|          |           |
-|          |           |
+# Wildcard uses 
+|  Wildcard  | Used side |
+|------------|-----------|
+|    '*'     |    LHS    |
+|    '$'     |    LHS    |
+| '|'(pipe)  |    LHS    |
+|    '&'     |    RHS    |
+|    '#'     |    RHS    |
+|    '@'     |    RHS    |
+
 
 # Map to List
 
