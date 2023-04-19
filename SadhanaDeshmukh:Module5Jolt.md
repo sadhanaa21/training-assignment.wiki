@@ -479,6 +479,12 @@ However, in the input JSON, there is the possibility that the field "fullName" c
   }
 ]
 ```
+| Wildcard | Used side |
+|----------|-----------|
+|    *     |    LHS    |
+|          |           |
+|          |           |
+
 # Map to List
 
 If we have this input JSON 
