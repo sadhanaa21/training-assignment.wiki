@@ -21,8 +21,6 @@
 * Open Source: Jolt is an open-source library that is freely available to download, use and modify.
 * Support for Complex Transformations: Jolt supports complex transformations such as nested objects, arrays, and conditional transformations.
 * High Performance: Jolt is highly performant and can handle large amounts of data quickly and efficiently.
-* Support for Multiple Formats: Jolt supports multiple input and output formats including JSON, XML, and CSV.
-Customizable: Jolt provides a customizable framework that allows developers to create their own transformations and validators.
 
 # Disadvantages of Jolt:
 
