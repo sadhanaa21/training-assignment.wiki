@@ -597,33 +597,253 @@ Then we will write this following as transformation spec
 
 ### List functions 
 
-* toList - returns args as list
-* firstElement - returns first element
-* lastElement - returns last element
-* elementAt - returns element at # index
-* sort - sorts the list and returns
-* size - returns the size of list
+* firstElement(list) - returns first element
+* lastElement(list) - returns last element
+* elementAt(list,index) - returns element at # index
+* sort(list) - sorts the list and returns
+* size(list) - returns the size of list
+
+Input.json
+```
+{
+  "LIST": {
+    "array": [
+      "c",
+      "t",
+      "m",
+      "a"
+    ],
+    "stringField": "123"
+  }
+}
+```
+Spec.json
+
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "LIST": {
+        "arrayFirstItem": "=firstElement(@(1,array))",
+        "arrayLastItem": "=lastElement(@(1,array))",
+        "arrayElement": "=elementAt(@(1,array),2)",
+        "fieldToList": "=toList(@(1,stringField))",
+        "orderedArray": "=sort(@(1,array))"
+      }
+    }
+  }
+]
+```
+
+Output.json
+
+```
+{
+  "LIST" : {
+    "array" : [ "c", "t", "m", "a" ],
+    "stringField" : "123",
+    "arrayFirstItem" : "c",
+    "arrayLastItem" : "a",
+    "fieldToList" : [ "123" ],
+    "orderedArray" : [ "a", "c", "m", "t" ]
+  }
+}
+```
 
 ### Type functions
 
-* toInteger - returns toInteger()
-* toLong - returns toLong()
-* toDouble - returns toDouble()
+* toString - convert the number to a String
+* toInteger -  If they don't exist, then fill in default values
+* toLong - If they don't exist, then fill in default values.
+* toDouble - If they don't exist, then fill in default values.
+* toBoolean - convert strings to a boolean, case-insensitive
+* size - returns the size  
+* squashNull -  It will look at 1 levels below the object or list
+* recursivelySquashNulls - It will look at all levels below the object or list
+
+Input.json
+```
+{
+  "TYPE": {
+    "value": 10.5,
+    "double": 92,
+    "long": "232",
+    "stringBoolean": "true",
+    "objectWithNull": {
+      "fielWithValue": "ABC",
+      "nullField": null
+    }
+  }
+}
+```
+Spec.json
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "TYPE": {
+        "integerValue": "=toInteger(@(1,value))",
+        "booleano": "=toBoolean(@(1,stringBoolean))",
+        "stringValue": "=toString(@(1,value))",
+        "doubleValue": "=toDouble(@(1,double))",
+        "longValue": "=toLong(@(1,long))",
+        "stringBoolean": "=size",
+        "objectWithNull": "=recursivelySquashNulls"
+      }
+    }
+  }
+]
+```
+Output.json
+```
+{
+  "TYPE" : {
+    "value" : 10.5,
+    "double" : 92,
+    "long" : "232",
+    "stringBoolean" : 4,
+    "objectWithNull" : {
+      "fielWithValue" : "ABC"
+    },
+    "integerValue" : 10,
+    "booleano" : true,
+    "stringValue" : "10.5",
+    "doubleValue" : 92.0,
+    "longValue" : 232
+  }
+}
+```
 
 ### Math functions
 
-* intSum - return sum of int array.
-* doubleSum - return sum of double array.
-* min - take two arguments and return minimum of them.
-* max - take two arguments and return maximum of them.
-* avg - return average in double.
-* abs - return absolute value.
-* sort - sort the array.
-* divide - returns double value.
+* min(a,b) - take two arguments and return minimum of them.
+* max(a,b) - take two arguments and return maximum of them.
+* avg(list) - return average in double.
+* abs(value) - return absolute value.
+* intSum(list) - return sum of int array.
+* intSubtract(a,b) returns the a - b.
+* doubleSum(list) - return sum of double array.
+* divide(dividend, divisor) - returns double value.
+* divideAndRound(no. of decimal places, dividend, divisor) 
 
+Input.json
+```
+{
+  "NUMBER": {
+    "array": [
+      3,
+      5,
+      2,
+      7,
+      1
+    ],
+    "negativeValue": -100,
+    "positiveValue": 50
+  }
+}
+```
+Spec.json
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "NUMBER": {
+        "minArray": "=min(@(1,array))",
+        "maxArray": "=max(@(1,array))",
+        "absoluteValue": "=abs(@(1,negativeValue))",
+        "averageArray": "=avg(@(1,array))",
+        "sumArray": "=intSum(@(1,array))",
+        "subtrArray": "=intSubtract(@(1,positiveValue), 20)",
+        "doubleSum": "=doubleSum(@(1,array))",
+        "division": "=divide(@(1,positiveValue),2)",
+        "divisionRound": "=divideAndRound(3,@(1,positiveValue),3)"
+      }
+    }
+  }
+]
+```
+Output.json
+```
+{
+  "NUMBER" : {
+    "array" : [ 3, 5, 2, 7, 1 ],
+    "negativeValue" : -100,
+    "positiveValue" : 50,
+    "minArray" : 1,
+    "maxArray" : 7,
+    "absoluteValue" : 100,
+    "averageArray" : 3.6,
+    "sumArray" : 18,
+    "subtrArray" : 30,
+    "doubleSum" : 18.0,
+    "division" : 25.0,
+    "divisionRound" : 16.667
+  }
+}
+```
 ### String functions
 
-* concat - concatenate two strings.
-* toUpper - convert string into uppercase.
-* toLower - convert string into lowercase.
-* join - take two arguments and join the array elements together with a character you provided.
+* concat(firstString, “concat by”, lastString) - concatenate two strings.
+* toUpper(String) - convert string into uppercase.
+* toLower(String) - convert string into lowercase.
+* join(“join by”, list) - joins the list by passed argument.
+* split(“split by” string) - split the string by passed argument.
+* leftPad(string, length, fillBy) - string length is less than length then fills it from left.
+* rightPad(string, length, fillBy) - string length is less than length then fills it from right.
+* trim(string) - removes extra spaces from beginning and end of string.
+* substring(string, start_Index, end_Index-1) - return substring from given indexes.
+
+Input.json
+```
+{
+  "STRING": {
+    "product": "Product A",
+    "company": "company a",
+    "value": "100",
+    "measureWithSpaces": "  10 meters "
+  }
+}
+```
+
+Spec.json
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "STRING": {
+        "product": "=toLower(@(1,product))",
+        "company": "=toUpper(@(1,company))",
+        "product_company": "=concat(@(1,product),'_',@(1,company))",
+        "joinProductCompany": "=join(' - ',@(1,product),@(1,company))",
+        "splitProductCompany": "=split('[-]',@(1,joinProductCompany))",
+        "substringProduct": "=substring(@(1,product),0,4)",
+        "leftvalue": "=leftPad(@(1,value),6,'A')",
+        "rightvalue": "=rightPad(@(1,value),8,'B')",
+        "measure": "=trim(@(1,measureWithSpaces))"
+      }
+    }
+  }
+]
+```
+Output.json
+```
+{
+  "STRING" : {
+    "product" : "product a",
+    "company" : "COMPANY A",
+    "value" : "100",
+    "measureWithSpaces" : "  10 meters ",
+    "product_company" : "product a_COMPANY A",
+    "joinProductCompany" : "product a - COMPANY A",
+    "splitProductCompany" : [ "product a ", " COMPANY A" ],
+    "substringProduct" : "prod",
+    "leftvalue" : "AAA100",
+    "rightvalue" : "100BBBBB",
+    "measure" : "10 meters"
+  }
+}
+```
