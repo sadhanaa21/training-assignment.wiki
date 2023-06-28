@@ -416,9 +416,6 @@ It allows users to have unlimited free repository.
 The major difference between GitHub and GitLab is the platform each philosophy presents. 
 GitHub has higher availability and is more focused on infrastructure performance, while GitLab is more focused on offering a features-based system with a centralized, integrated platform for web developers.
 
-![i5](https://user-images.githubusercontent.com/124679059/219015564-3334753d-2b87-43af-a542-26163ba2a359.jpg)
-
-
 # Merge Request
 A merge request (also known as pull request) is the request to review newly written code by several colleagues before the code becomes a definitive part of the software. These reviews make sure the code is checked whether it is correct, has been written clearly and meets the agreed standards.            
 
