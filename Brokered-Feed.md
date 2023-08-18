@@ -4,7 +4,7 @@
 
 1. SQL For eligible Orders using BrokeredOrderItemsSyncQueue View 
 
-   1. With ORDER_ID in conditions -
+   1. With ORDER_ID field in conditions -
 
       ```sql
       SELECT 
@@ -125,7 +125,8 @@
          OISGINR.RESERVED_DATETIME ASC, 
          OH.ENTRY_DATE ASC
       ```
-   3. For all eligible orders -
+   3. With all the required conditions -
+
       ```sql
       SELECT 
         OH.ORDER_ID, 
@@ -204,7 +205,7 @@
 
 2. SQL for Eligible **Order Items** for Brokered Order Item Feed **with ExternalFulfillmentOrderItem** entity.
 
-   1. With ORDER_ID in conditions -
+   1. With ORDER_ID field in conditions -
 
       ```sql 
       SELECT 
@@ -509,7 +510,7 @@
 
 3. SQL for Brokered **order** without **<span dir="">ExternalFulfillmentOrderItem</span>**<span dir=""> </span>entity.
 
-   1. With RESERVED_DATETIME in conditions -
+   1. With RESERVED_DATETIME field in conditions -
  
       ```sql
       SELECT 
@@ -638,7 +639,7 @@
 
 4. SQL for Brokered **order** **items** without **<span dir="">ExternalFulfillmentOrderItem</span>**<span dir=""> </span>entity.
 
-   1. With ORDER_ID in condition -
+   1. With ORDER_ID field in condition -
 
       ```sql
       SELECT 
@@ -734,7 +735,7 @@
         OH.ENTRY_DATE ASC
       ```
    
-   2. With RESERVED_DATETIME in condition -
+   2. With RESERVED_DATETIME field in condition -
 
       ```sql
       SELECT 
