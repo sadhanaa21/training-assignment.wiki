@@ -4,7 +4,7 @@
 
 1. SQL For eligible Orders using BrokeredOrderItemsSyncQueue View 
 
-   - With ORDER_ID in conditions -
+   1. With ORDER_ID in conditions -
 
    ```sql
    SELECT 
@@ -65,7 +65,7 @@
      OH.ENTRY_DATE ASC
    ```
 
-   - With RESERVED_DATETIME field in condition -
+   2. With RESERVED_DATETIME field in condition -
 
    ```sql
    SELECT 
@@ -126,7 +126,7 @@
      OH.ENTRY_DATE ASC
    ```
 
-   - For all eligible orders -
+   3. For all eligible orders -
 
    ```sql
    SELECT 
@@ -205,7 +205,7 @@
    ```
 2. SQL for Eligible **Order Items** for Brokered Order Item Feed **with ExternalFulfillmentOrderItem** entity.
 
-   - With ORDER_ID in conditions -
+   1. With ORDER_ID in conditions -
 
    ```sql 
    SELECT 
@@ -299,7 +299,7 @@
    ORDER BY 
      OH.ENTRY_DATE ASC
    ```
-   - With RESERVED_DATETIME field in condition -
+   2. With RESERVED_DATETIME field in condition -
 
    ```sql
    SELECT 
@@ -393,7 +393,7 @@
    ORDER BY 
      OH.ENTRY_DATE ASC
    ```
-   - With all the required conditions-
+   3. With all the required conditions -
 
    ```sql
    SELECT 
@@ -509,7 +509,7 @@
 
 3. SQL for Brokered **order** without **<span dir="">ExternalFulfillmentOrderItem</span>**<span dir=""> </span>entity.
 
-   - With RESERVED_DATETIME in conditions -
+   1. With RESERVED_DATETIME in conditions -
  
    ```sql
    SELECT 
@@ -567,7 +567,7 @@
      OH.ENTRY_DATE ASC
    ```
 
-   - With all the required conditions -
+   2. With all the required conditions -
 
    ```sql
    SELECT 
@@ -638,7 +638,7 @@
    ```
 4. SQL for Brokered **order** **items** without **<span dir="">ExternalFulfillmentOrderItem</span>**<span dir=""> </span>entity.
 
-   - With ORDER_ID in condition -
+   1. With ORDER_ID in condition -
 
    ```sql
    SELECT 
@@ -734,7 +734,7 @@
      OH.ENTRY_DATE ASC
    ```
    
-   - With RESERVED_DATETIME in condition -
+   2. With RESERVED_DATETIME in condition -
 
    ```sql
    SELECT 
@@ -828,7 +828,7 @@
    ORDER BY 
      OH.ENTRY_DATE ASC
    ```
-   - With all the required conditions -
+   3. With all the required conditions -
 
    ```sql
    SELECT 
