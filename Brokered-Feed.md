@@ -43,7 +43,23 @@
          LEFT OUTER JOIN PERSON P ON ODR.PARTY_ID = P.PARTY_ID 
          LEFT OUTER JOIN UOM UOM ON OH.CURRENCY_UOM = UOM.UOM_ID 
       WHERE 
-         OH.ORDER_ID = '39298' 
+      (
+        OH.ORDER_ID = '39298' 
+        AND OI.STATUS_ID = 'ITEM_APPROVED' 
+        AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
+        AND OH.PRODUCT_STORE_ID IN ('SM_STORE') 
+        AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
+        AND OISG.FACILITY_ID <> '_NA_' 
+        AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
+        AND (
+            EFO.FULFILLMENT_STATUS = 'REJECT' 
+            OR EFO.FULFILLMENT_STATUS IS NULL
+        ) 
+        AND (
+            OISGA.QUANTITY > OISGA.CANCEL_QUANTITY 
+            OR OISGA.CANCEL_QUANTITY IS NULL
+        )
+      ) 
       GROUP BY 
          OH.ORDER_ID, 
          OH.ORDER_NAME, 
@@ -104,7 +120,23 @@
          LEFT OUTER JOIN PERSON P ON ODR.PARTY_ID = P.PARTY_ID 
          LEFT OUTER JOIN UOM UOM ON OH.CURRENCY_UOM = UOM.UOM_ID 
       WHERE 
-         OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
+      (
+        OI.STATUS_ID = 'ITEM_APPROVED' 
+        AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
+        AND OH.PRODUCT_STORE_ID IN ('SM_STORE') 
+        AND OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
+        AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
+        AND OISG.FACILITY_ID <> '_NA_' 
+        AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
+        AND (
+            EFO.FULFILLMENT_STATUS = 'REJECT' 
+            OR EFO.FULFILLMENT_STATUS IS NULL
+        ) 
+        AND (
+            OISGA.QUANTITY > OISGA.CANCEL_QUANTITY 
+            OR OISGA.CANCEL_QUANTITY IS NULL
+        )
+      ) 
       GROUP BY 
          OH.ORDER_ID, 
          OH.ORDER_NAME, 
@@ -165,11 +197,9 @@
         LEFT OUTER JOIN UOM UOM ON OH.CURRENCY_UOM = UOM.UOM_ID 
       WHERE 
       (
-        OH.ORDER_ID = '39298' 
-        AND OI.STATUS_ID = 'ITEM_APPROVED' 
+        OI.STATUS_ID = 'ITEM_APPROVED' 
         AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
         AND OH.PRODUCT_STORE_ID IN ('SM_STORE') 
-        AND OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
         AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
         AND OISG.FACILITY_ID <> '_NA_' 
         AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
@@ -264,7 +294,25 @@
         INNER JOIN PRODUCT PD ON OI.PRODUCT_ID = PD.PRODUCT_ID 
         LEFT OUTER JOIN UOM UOM ON OH.CURRENCY_UOM = UOM.UOM_ID 
       WHERE 
+      (
+        -- for a particular order item, for only order remove condition of ORDER_ITEM_SEQ_ID
         OH.ORDER_ID = '39298' 
+        AND OI.ORDER_ITEM_SEQ_ID = '00102' 
+        AND OI.STATUS_ID = 'ITEM_APPROVED' 
+        AND OH.PRODUCT_STORE_ID IN ('SM_STORE') 
+        AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
+        AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
+        AND OISG.FACILITY_ID <> '_NA_' 
+        AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
+        AND (
+             EFO.FULFILLMENT_STATUS = 'REJECT' 
+             OR EFO.FULFILLMENT_STATUS IS NULL
+        ) 
+        AND (
+             OISGA.QUANTITY > OISGA.CANCEL_QUANTITY 
+             OR OISGA.CANCEL_QUANTITY IS NULL
+        )
+      ) 
       GROUP BY 
         OH.PRODUCT_STORE_ID, 
         OH.ORDER_ID, 
@@ -359,7 +407,23 @@
         INNER JOIN PRODUCT PD ON OI.PRODUCT_ID = PD.PRODUCT_ID 
         LEFT OUTER JOIN UOM UOM ON OH.CURRENCY_UOM = UOM.UOM_ID 
       WHERE 
-        OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
+      (
+        OI.STATUS_ID = 'ITEM_APPROVED' 
+        AND OH.PRODUCT_STORE_ID IN ('SM_STORE') 
+        AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
+        AND OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
+        AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
+        AND OISG.FACILITY_ID <> '_NA_' 
+        AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
+        AND (
+             EFO.FULFILLMENT_STATUS = 'REJECT' 
+             OR EFO.FULFILLMENT_STATUS IS NULL
+        ) 
+        AND (
+             OISGA.QUANTITY > OISGA.CANCEL_QUANTITY 
+             OR OISGA.CANCEL_QUANTITY IS NULL
+        )
+      ) 
       GROUP BY 
         OH.PRODUCT_STORE_ID, 
         OH.ORDER_ID, 
@@ -454,13 +518,9 @@
         LEFT OUTER JOIN UOM UOM ON OH.CURRENCY_UOM = UOM.UOM_ID 
       WHERE 
       (
-        -- for a particular order item, for only order remove condition of ORDER_ITEM_SEQ_ID
-        OH.ORDER_ID = '39298' 
-        AND OI.ORDER_ITEM_SEQ_ID = '00102' 
-        AND OI.STATUS_ID = 'ITEM_APPROVED' 
+        OI.STATUS_ID = 'ITEM_APPROVED' 
         AND OH.PRODUCT_STORE_ID IN ('SM_STORE') 
         AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
-        AND OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
         AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
         AND OISG.FACILITY_ID <> '_NA_' 
         AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
@@ -698,8 +758,19 @@
         INNER JOIN PRODUCT PD ON OI.PRODUCT_ID = PD.PRODUCT_ID 
         LEFT OUTER JOIN UOM UOM ON OH.CURRENCY_UOM = UOM.UOM_ID  
       WHERE 
-        -- for a particular order item, for only order remove condition of ORDER_ID
-        OH.ORDER_ID = '39298' 
+      (
+         -- for a particular order item, for only order remove condition of ORDER_ID
+         OH.ORDER_ID = '39298' 
+         AND OI.STATUS_ID = 'ITEM_APPROVED' 
+         AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
+         AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
+         AND OISG.FACILITY_ID <> '_NA_' 
+         AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
+         AND (
+              OISGA.QUANTITY > OISGA.CANCEL_QUANTITY 
+              OR OISGA.CANCEL_QUANTITY IS NULL
+         )
+      ) 
       GROUP BY 
         OH.PRODUCT_STORE_ID, 
         OH.ORDER_ID, 
@@ -794,7 +865,18 @@
         INNER JOIN PRODUCT PD ON OI.PRODUCT_ID = PD.PRODUCT_ID 
         LEFT OUTER JOIN UOM UOM ON OH.CURRENCY_UOM = UOM.UOM_ID 
       WHERE 
-        OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
+      (
+         AND OI.STATUS_ID = 'ITEM_APPROVED' 
+         AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
+         AND OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
+         AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
+         AND OISG.FACILITY_ID <> '_NA_' 
+         AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
+         AND (
+              OISGA.QUANTITY > OISGA.CANCEL_QUANTITY 
+              OR OISGA.CANCEL_QUANTITY IS NULL
+         )
+      ) 
       GROUP BY 
         OH.PRODUCT_STORE_ID, 
         OH.ORDER_ID, 
@@ -890,11 +972,8 @@
         LEFT OUTER JOIN UOM UOM ON OH.CURRENCY_UOM = UOM.UOM_ID 
       WHERE 
       (
-         -- for a particular order item, for only order remove condition of ORDER_ID
-         OH.ORDER_ID = '39298' 
-         AND OI.STATUS_ID = 'ITEM_APPROVED' 
+         OI.STATUS_ID = 'ITEM_APPROVED' 
          AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
-         AND OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
          AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
          AND OISG.FACILITY_ID <> '_NA_' 
          AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
