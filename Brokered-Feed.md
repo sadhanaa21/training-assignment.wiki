@@ -157,7 +157,7 @@
          OISGINR.RESERVED_DATETIME ASC, 
          OH.ENTRY_DATE ASC
       ```
-   3. With all the required conditions -
+   3. For all eligible orders -
 
       ```sql
       SELECT 
@@ -458,7 +458,7 @@
       ORDER BY 
         OH.ENTRY_DATE ASC
       ```
-   3. With all the required conditions -
+   3. For all eligible orders items -
 
       ```sql
       SELECT 
@@ -639,7 +639,7 @@
         OISGINR.RESERVED_DATETIME ASC, 
         OH.ENTRY_DATE ASC
       ```
-   2. With all the required conditions -
+   2. For all eligible orders -
 
       ```sql
       SELECT 
@@ -923,7 +923,7 @@
         OH.ENTRY_DATE ASC
       ```
 
-   3. With all the required conditions -
+   3. For all eligible orders items -
 
       ```sql
       SELECT 
