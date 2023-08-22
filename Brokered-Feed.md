@@ -22,7 +22,8 @@
         P.FIRST_NAME, 
         P.LAST_NAME, 
         SCENM.ENUM_CODE, 
-        ODR.PARTY_ID 
+        ODR.PARTY_ID,
+        OH.EXTERNAL_ID  
       FROM 
         ORDER_HEADER OH 
         INNER JOIN ORDER_ITEM OI ON OH.ORDER_ID = OI.ORDER_ID 
@@ -74,7 +75,8 @@
         P.FIRST_NAME, 
         P.LAST_NAME, 
         SCENM.ENUM_CODE, 
-        ODR.PARTY_ID 
+        ODR.PARTY_ID,
+        OH.EXTERNAL_ID  
       ORDER BY 
         OISGINR.RESERVED_DATETIME ASC, 
         OH.ENTRY_DATE ASC
@@ -98,7 +100,8 @@
          P.FIRST_NAME, 
          P.LAST_NAME, 
          SCENM.ENUM_CODE, 
-         ODR.PARTY_ID 
+         ODR.PARTY_ID,
+         OH.EXTERNAL_ID  
       FROM 
          ORDER_HEADER OH 
          INNER JOIN ORDER_ITEM OI ON OH.ORDER_ID = OI.ORDER_ID 
@@ -151,7 +154,8 @@
          P.FIRST_NAME, 
          P.LAST_NAME, 
          SCENM.ENUM_CODE, 
-         ODR.PARTY_ID 
+         ODR.PARTY_ID,
+         OH.EXTERNAL_ID  
       ORDER BY 
          OISGINR.RESERVED_DATETIME ASC, 
          OH.ENTRY_DATE ASC
@@ -175,7 +179,8 @@
          P.FIRST_NAME, 
          P.LAST_NAME, 
          SCENM.ENUM_CODE, 
-         ODR.PARTY_ID 
+         ODR.PARTY_ID,
+         OH.EXTERNAL_ID 
       FROM 
          ORDER_HEADER OH 
          INNER JOIN ORDER_ITEM OI ON OH.ORDER_ID = OI.ORDER_ID 
@@ -228,7 +233,8 @@
          P.FIRST_NAME, 
          P.LAST_NAME, 
          SCENM.ENUM_CODE, 
-         ODR.PARTY_ID 
+         ODR.PARTY_ID,
+         OH.EXTERNAL_ID  
       ORDER BY 
          OISGINR.RESERVED_DATETIME ASC, 
          OH.ENTRY_DATE ASC
@@ -606,7 +612,8 @@
         P.FIRST_NAME, 
         P.LAST_NAME, 
         SCENM.ENUM_CODE, 
-        ODR.PARTY_ID 
+        ODR.PARTY_ID,
+        OH.EXTERNAL_ID  
       FROM 
         ORDER_HEADER OH 
         INNER JOIN ORDER_ITEM OI ON OH.ORDER_ID = OI.ORDER_ID 
@@ -651,7 +658,8 @@
         P.FIRST_NAME, 
         P.LAST_NAME, 
         SCENM.ENUM_CODE, 
-        ODR.PARTY_ID 
+        ODR.PARTY_ID,
+        OH.EXTERNAL_ID  
       ORDER BY 
         OISGINR.RESERVED_DATETIME ASC, 
         OH.ENTRY_DATE ASC
@@ -675,7 +683,8 @@
         P.FIRST_NAME, 
         P.LAST_NAME, 
         SCENM.ENUM_CODE, 
-        ODR.PARTY_ID 
+        ODR.PARTY_ID,
+        OH.EXTERNAL_ID  
       FROM 
         ORDER_HEADER OH 
         INNER JOIN ORDER_ITEM OI ON OH.ORDER_ID = OI.ORDER_ID 
@@ -721,7 +730,8 @@
         P.FIRST_NAME, 
         P.LAST_NAME, 
         SCENM.ENUM_CODE, 
-        ODR.PARTY_ID 
+        ODR.PARTY_ID,
+        OH.EXTERNAL_ID  
       ORDER BY 
         OISGINR.RESERVED_DATETIME ASC, 
         OH.ENTRY_DATE ASC
