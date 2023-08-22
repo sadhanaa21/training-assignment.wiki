@@ -39,9 +39,6 @@ WHERE
     OH.EVENT_TYPE_ENUM_ID = 'ITEM_BROKERED'
     AND FAC.FACILITY_TYPE_ID = 'WAREHOUSE'
     AND ORHD.PRODUCT_STORE_ID IN ('BJUS_STORE') 
-    -- AND OH.ORDER_ID = '39524'  -- Add condition for details of a particular Order Id
-    -- AND  OH.ORDER_ITEM_SEQ_ID = '00102' -- Add condition for details of a particular item in order. (Remove if the details of whole order are required)
-   -- AND OH.CREATED_DATE >= '2023-01-01 00:00' AND OH.CREATED_DATE <= '2023-01-21 00:00'  -- Add condition to retrieve data for a date range
   ) 
 GROUP BY 
   ORHD.PRODUCT_STORE_ID, 
