@@ -418,9 +418,9 @@ FROM
 WHERE 
   (
     OI.STATUS_ID = 'ITEM_APPROVED' 
-  AND OH.PRODUCT_STORE_ID IN ('SM_STORE') 
+    AND OH.PRODUCT_STORE_ID IN ('SM_STORE') 
     AND FT.PARENT_TYPE_ID IN ('PHYSICAL_STORE') 
-AND OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
+    AND OISGINR.RESERVED_DATETIME > '2021-07-25 11:56:00' 
     AND OH.ORDER_TYPE_ID = 'SALES_ORDER' 
     AND OISG.FACILITY_ID <> '_NA_' 
     AND ODR.ROLE_TYPE_ID = 'BILL_TO_CUSTOMER' 
@@ -468,7 +468,7 @@ GROUP BY
   SCENM.ENUM_CODE, 
   ODR.PARTY_ID 
 ORDER BY 
-  OH.ENTRY_DATE ASC
+  OH.ENTRY_DATE ASC 
       ```
    3. For all eligible orders items -
 
@@ -583,7 +583,7 @@ GROUP BY
   SCENM.ENUM_CODE, 
   ODR.PARTY_ID 
 ORDER BY 
-  OH.ENTRY_DATE ASC
+  OH.ENTRY_DATE ASC 
       ```
 
 3. SQL for Brokered **order** without **<span dir="">ExternalFulfillmentOrderItem</span>**<span dir=""> </span>entity.
