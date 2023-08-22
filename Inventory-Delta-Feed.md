@@ -55,7 +55,7 @@
          OH.CREATED_DATE, 
          OH.COMMENTS
        ```
-    1. With order id field in condition -
+    1. With ORDER_ID field in condition -
        
        ```sql
        SELECT 
